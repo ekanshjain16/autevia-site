@@ -8,6 +8,8 @@ from sites import SITES, inert
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WA = "https://wa.me/919654785767"
+TEL = "tel:+919654785767"
+LINKEDIN = "https://www.linkedin.com/in/ekanshjain12/"
 URL = "https://autevia.in/"
 
 
@@ -23,7 +25,7 @@ ORG = [
      "description": "Autevia automates repeated work such as enquiry replies, bookings, invoices, data entry, approvals and reports, and builds websites for small businesses in India.",
      "areaServed": {"@type": "Country", "name": "India"}, "founder": {"@id": URL + "#founder"},
      "sameAs": ["https://www.instagram.com/autevia_automation"]},
-    {"@type": "Person", "@id": URL + "#founder", "name": "Ekansh Jain", "jobTitle": "Founder", "url": URL + "about.html", "worksFor": {"@id": URL + "#organization"}},
+    {"@type": "Person", "@id": URL + "#founder", "name": "Ekansh Jain", "jobTitle": "Founder", "sameAs": [LINKEDIN], "image": URL + "assets/ekansh-small.webp", "url": URL + "about.html", "worksFor": {"@id": URL + "#organization"}},
     {"@type": "WebSite", "@id": URL + "#website", "url": URL, "name": "Autevia", "inLanguage": "en", "publisher": {"@id": URL + "#organization"}},
 ]
 
@@ -71,8 +73,11 @@ def page(path, title, desc, graph, body, cls="", index=True):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 {robots}{canon}<meta name="theme-color" content="#1A1640">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="apple-touch-icon" href="/assets/logo.png">
+<link rel="icon" href="{ver('favicon.ico')}" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="{ver('assets/icon-96.png')}" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="{ver('favicon.svg')}">
+<link rel="apple-touch-icon" href="{ver('assets/apple-touch-icon.png')}">
+<link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Autevia">
 <meta property="og:title" content="{title}">
@@ -109,8 +114,8 @@ def page(path, title, desc, graph, body, cls="", index=True):
 <a class="logo" href="/" aria-label="Autevia home">{LOGO}<span>Autevia</span></a>
 <p>Websites and automation for small businesses in India.</p>
 <ul><li><a href="/automation.html">Business automation</a></li><li><a href="/websites.html">Websites</a></li><li><a href="{home}#packages">Packages</a></li><li><a href="/about.html">About Us</a></li><li><a href="{faq_at}#faq">FAQ</a></li></ul>
-<ul><li><a href="{WA}">WhatsApp +91 96547 85767</a></li><li><a href="mailto:hello@autevia.in">hello@autevia.in</a></li><li><a href="https://instagram.com/autevia_automation">Instagram</a></li></ul>
-<small>&copy; 2026 Autevia</small>
+<ul><li><a href="{TEL}">Call +91 96547 85767</a></li><li><a href="{WA}">WhatsApp</a></li><li><a href="mailto:hello@autevia.in">hello@autevia.in</a></li><li><a href="https://instagram.com/autevia_automation">Instagram</a></li><li><a href="{LINKEDIN}" rel="me">LinkedIn</a></li></ul>
+<small>&copy; 2026 Autevia. <a href="/privacy.html">Privacy</a></small>
 </div></footer>
 <script src="{ver('assets/site.js')}" defer></script>
 </body>
@@ -153,6 +158,7 @@ def contact():
     return f"""<section class="contact" id="contact"><div class="wrap split">
 <div><h2>Tell us about your business.</h2>
 <p class="lead">We reply with questions, then a written quote with one fixed price and a delivery date.</p>
+<p class="cta"><a class="btn line" href="{TEL}">Call +91 96547 85767</a></p>
 <dl class="reach"><div><dt>WhatsApp</dt><dd><a href="{WA}">+91 96547 85767</a></dd></div><div><dt>Email</dt><dd><a href="mailto:hello@autevia.in">hello@autevia.in</a></dd></div></dl></div>
 <form id="quote">
 <label for="q-biz">Your business</label><input id="q-biz" type="text" placeholder="e.g. dental clinic in Pune">
@@ -192,7 +198,7 @@ HOME = f"""
 <section class="hero"><div class="wrap">
 <div class="hero-t"><h1>Websites and automation for small businesses</h1>
 <div><p class="lead">We build your website and automate the work behind it: messages, bookings, invoices, data entry, approvals and reports. If a task repeats, it can run on its own.</p>
-<p class="cta"><a class="btn" href="#contact">Get a fixed quote</a><a class="tlink" href="#services">What we do</a></p></div></div>
+<p class="cta"><a class="btn" href="#contact">Get a fixed quote</a><a class="btn line" href="{TEL}">Call us</a><a class="tlink" href="#services">What we do</a></p></div></div>
 </div></section>
 <section class="demo-s"><div class="wrap"><div class="demo">
 <div class="demo-bar">{namer("nm-hero")}</div>
@@ -240,7 +246,7 @@ HOME = f"""
 <section class="who" id="about"><div class="wrap split">
 <div><h2>You work with the person who builds it</h2>
 <p class="lead">I spent over a decade building automation for large enterprises. Autevia brings that same discipline to small businesses, at a size and price that fits them.</p>
-<p class="by"><b>Ekansh Jain</b>, founder. <a href="/about.html">More about Autevia</a></p></div>
+<p class="by"><img src="{ver('assets/ekansh-small.webp')}" width="72" height="72" loading="lazy" alt=""><span><b>Ekansh Jain</b>, founder<br><a href="/about.html">More about Autevia</a></span></p></div>
 <ol class="steps"><li><b>Talk</b>A short call or WhatsApp chat about your business.</li><li><b>Written quote</b>Scope, delivery date and a fixed price.</li><li><b>First version</b>You see it working, and we refine it with you.</li><li><b>Launch and support</b>We stay on hand for updates, fixes and new ideas.</li></ol>
 </div></section>
 {faq(FAQ_HOME, "Common questions")}
@@ -329,14 +335,24 @@ RULES = [
     ("You stay in control", "I show you how to make simple changes yourself, so you are not waiting on me."),
 ]
 ABOUT = f"""
-<section class="hero sub"><div class="wrap hero-t"><h1>Large-company automation, sized for a small business</h1>
-<div><p class="lead">I&rsquo;m Ekansh Jain. I spent over a decade building automation for large enterprises. I started Autevia to do the same careful work for small businesses in India.</p><p class="cta"><a class="btn" href="#contact">Talk to me</a></p></div></div></section>
+<section class="hero sub ab"><div class="wrap ab-g"><div><h1>Large-company automation, sized for a small business</h1>
+<p class="lead">I&rsquo;m Ekansh Jain. I spent over a decade building automation for large enterprises. I started Autevia to do the same careful work for small businesses in India.</p><p class="cta"><a class="btn" href="#contact">Message me</a><a class="btn line" href="{TEL}">Call me</a></p></div>
+<figure class="me"><img src="{ver('assets/ekansh.webp')}" width="480" height="560" alt="Ekansh Jain, founder of Autevia"><figcaption><span><b>Ekansh Jain</b> Founder</span><a href="{LINKEDIN}" rel="me">LinkedIn</a></figcaption></figure></div></section>
 <section class="why"><div class="wrap split"><h2>Why Autevia exists</h2><div class="prose"><p>In a large company, software answers the first message, books the slot, sends the bill and adds up the day. People stopped doing most of that by hand years ago.</p><p>A clinic, a salon or a shop has exactly the same jobs, and usually one person doing all of them: reception, appointments, accounts, follow-up and reports.</p><p>That is the gap Autevia works in. A website at the front, automation at the back, built with the same discipline and priced for the size of the business.</p><p><a href="/websites.html">See the websites</a> or <a href="/automation.html">see what can be automated</a>.</p></div></div></section>
 <section class="rules"><div class="wrap split"><h2>How I work with you</h2><dl class="incl">{"".join(f"<div><dt>{h}</dt><dd>{t}</dd></div>" for h, t in RULES)}</dl></div></section>
 """
 page("about.html", "About Us | Autevia, by Ekansh Jain",
      "Autevia is run by Ekansh Jain, who spent over a decade building automation for large enterprises and now builds it for small businesses in India.",
      ORG + [{"@type": "AboutPage", "@id": URL + "about.html", "url": URL + "about.html", "name": "About Autevia", "about": {"@id": URL + "#organization"}, "mainEntity": {"@id": URL + "#founder"}}, crumbs("About Us", "about.html")], ABOUT, "p-about")
+
+# --------------------------------------------------------------- privacy
+PRIVACY = """
+<section class="hero sub"><div class="wrap hero-t"><h1>Privacy</h1><p class="lead">This website does not track you. Here is exactly what happens with your information. Last updated 22 December 2026.</p></div></section>
+<section class="why"><div class="wrap split"><h2>On this website</h2><div class="prose"><p>There are no cookies, no advertising and no analytics on autevia.in.</p><p>If you type a business name into the demo, it is saved only in your own browser, so it is still there on the next page. It is not sent to us. Clearing your browser data removes it.</p><p>The contact form does not send anything by itself. It opens WhatsApp with your message filled in, and nothing reaches us until you press send there.</p><p>The site is hosted on GitHub Pages. Like any web host, GitHub may record technical details such as your IP address to run and protect its service.</p></div></div></section>
+<section class="why"><div class="wrap split"><h2>When you contact us</h2><div class="prose"><p>If you call, message us on WhatsApp or email us, we receive your number or address and whatever you tell us. We use it to reply to you and to prepare your quote.</p><p>WhatsApp and your email provider handle those messages under their own privacy policies.</p><p>To see, correct or delete what we hold about you, write to <a href="mailto:hello@autevia.in">hello@autevia.in</a>.</p></div></div></section>
+"""
+page("privacy.html", "Privacy | Autevia", "How autevia.in handles your information: no cookies, no tracking, and nothing sent to us until you choose to message us.",
+     ORG + [crumbs("Privacy", "privacy.html")], PRIVACY, "p-privacy")
 
 page("404.html", "Page not found | Autevia", "This page does not exist on autevia.in.", ORG,
      '<section class="hero sub"><div class="wrap hero-t"><h1>Page not found</h1><p class="lead">There is no page at this address. Go to the <a href="/">homepage</a>.</p></div></section>', "p-404", index=False)
