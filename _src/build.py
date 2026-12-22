@@ -8,6 +8,7 @@ from sites import SITES, inert
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WA = "https://wa.me/919654785767"
+TEL = "tel:+919654785767"
 URL = "https://autevia.in/"
 
 
@@ -112,7 +113,7 @@ def page(path, title, desc, graph, body, cls="", index=True):
 <a class="logo" href="/" aria-label="Autevia home">{LOGO}<span>Autevia</span></a>
 <p>Websites and automation for small businesses in India.</p>
 <ul><li><a href="/automation.html">Business automation</a></li><li><a href="/websites.html">Websites</a></li><li><a href="{home}#packages">Packages</a></li><li><a href="/about.html">About Us</a></li><li><a href="{faq_at}#faq">FAQ</a></li></ul>
-<ul><li><a href="{WA}">WhatsApp +91 96547 85767</a></li><li><a href="mailto:hello@autevia.in">hello@autevia.in</a></li><li><a href="https://instagram.com/autevia_automation">Instagram</a></li></ul>
+<ul><li><a href="{TEL}">Call +91 96547 85767</a></li><li><a href="{WA}">WhatsApp</a></li><li><a href="mailto:hello@autevia.in">hello@autevia.in</a></li><li><a href="https://instagram.com/autevia_automation">Instagram</a></li></ul>
 <small>&copy; 2026 Autevia. <a href="/privacy.html">Privacy</a></small>
 </div></footer>
 <script src="{ver('assets/site.js')}" defer></script>
@@ -156,6 +157,7 @@ def contact():
     return f"""<section class="contact" id="contact"><div class="wrap split">
 <div><h2>Tell us about your business.</h2>
 <p class="lead">We reply with questions, then a written quote with one fixed price and a delivery date.</p>
+<p class="cta"><a class="btn line" href="{TEL}">Call +91 96547 85767</a></p>
 <dl class="reach"><div><dt>WhatsApp</dt><dd><a href="{WA}">+91 96547 85767</a></dd></div><div><dt>Email</dt><dd><a href="mailto:hello@autevia.in">hello@autevia.in</a></dd></div></dl></div>
 <form id="quote">
 <label for="q-biz">Your business</label><input id="q-biz" type="text" placeholder="e.g. dental clinic in Pune">
@@ -195,7 +197,7 @@ HOME = f"""
 <section class="hero"><div class="wrap">
 <div class="hero-t"><h1>Websites and automation for small businesses</h1>
 <div><p class="lead">We build your website and automate the work behind it: messages, bookings, invoices, data entry, approvals and reports. If a task repeats, it can run on its own.</p>
-<p class="cta"><a class="btn" href="#contact">Get a fixed quote</a><a class="tlink" href="#services">What we do</a></p></div></div>
+<p class="cta"><a class="btn" href="#contact">Get a fixed quote</a><a class="btn line" href="{TEL}">Call us</a><a class="tlink" href="#services">What we do</a></p></div></div>
 </div></section>
 <section class="demo-s"><div class="wrap"><div class="demo">
 <div class="demo-bar">{namer("nm-hero")}</div>
@@ -333,8 +335,8 @@ RULES = [
 ]
 ABOUT = f"""
 <section class="hero sub ab"><div class="wrap ab-g"><div><h1>Large-company automation, sized for a small business</h1>
-<p class="lead">I&rsquo;m Ekansh Jain. I spent over a decade building automation for large enterprises. I started Autevia to do the same careful work for small businesses in India.</p><p class="cta"><a class="btn" href="#contact">Talk to me</a></p></div>
-<figure class="me"><img src="{ver('assets/ekansh.webp')}" width="390" height="424" alt="Ekansh Jain, founder of Autevia"><figcaption><b>Ekansh Jain</b> Founder</figcaption></figure></div></section>
+<p class="lead">I&rsquo;m Ekansh Jain. I spent over a decade building automation for large enterprises. I started Autevia to do the same careful work for small businesses in India.</p><p class="cta"><a class="btn" href="#contact">Message me</a><a class="btn line" href="{TEL}">Call me</a></p></div>
+<figure class="me"><img src="{ver('assets/ekansh.webp')}" width="480" height="560" alt="Ekansh Jain, founder of Autevia"><figcaption><b>Ekansh Jain</b> Founder</figcaption></figure></div></section>
 <section class="why"><div class="wrap split"><h2>Why Autevia exists</h2><div class="prose"><p>In a large company, software answers the first message, books the slot, sends the bill and adds up the day. People stopped doing most of that by hand years ago.</p><p>A clinic, a salon or a shop has exactly the same jobs, and usually one person doing all of them: reception, appointments, accounts, follow-up and reports.</p><p>That is the gap Autevia works in. A website at the front, automation at the back, built with the same discipline and priced for the size of the business.</p><p><a href="/websites.html">See the websites</a> or <a href="/automation.html">see what can be automated</a>.</p></div></div></section>
 <section class="rules"><div class="wrap split"><h2>How I work with you</h2><dl class="incl">{"".join(f"<div><dt>{h}</dt><dd>{t}</dd></div>" for h, t in RULES)}</dl></div></section>
 """
@@ -346,7 +348,7 @@ page("about.html", "About Us | Autevia, by Ekansh Jain",
 PRIVACY = """
 <section class="hero sub"><div class="wrap hero-t"><h1>Privacy</h1><p class="lead">This website does not track you. Here is exactly what happens with your information. Last updated 22 December 2026.</p></div></section>
 <section class="why"><div class="wrap split"><h2>On this website</h2><div class="prose"><p>There are no cookies, no advertising and no analytics on autevia.in.</p><p>If you type a business name into the demo, it is saved only in your own browser, so it is still there on the next page. It is not sent to us. Clearing your browser data removes it.</p><p>The contact form does not send anything by itself. It opens WhatsApp with your message filled in, and nothing reaches us until you press send there.</p><p>The site is hosted on GitHub Pages. Like any web host, GitHub may record technical details such as your IP address to run and protect its service.</p></div></div></section>
-<section class="why"><div class="wrap split"><h2>When you contact us</h2><div class="prose"><p>If you message us on WhatsApp or email us, we receive your number or address and whatever you write. We use it to reply to you and to prepare your quote.</p><p>WhatsApp and your email provider handle those messages under their own privacy policies.</p><p>To see, correct or delete what we hold about you, write to <a href="mailto:hello@autevia.in">hello@autevia.in</a>.</p></div></div></section>
+<section class="why"><div class="wrap split"><h2>When you contact us</h2><div class="prose"><p>If you call, message us on WhatsApp or email us, we receive your number or address and whatever you tell us. We use it to reply to you and to prepare your quote.</p><p>WhatsApp and your email provider handle those messages under their own privacy policies.</p><p>To see, correct or delete what we hold about you, write to <a href="mailto:hello@autevia.in">hello@autevia.in</a>.</p></div></div></section>
 """
 page("privacy.html", "Privacy | Autevia", "How autevia.in handles your information: no cookies, no tracking, and nothing sent to us until you choose to message us.",
      ORG + [crumbs("Privacy", "privacy.html")], PRIVACY, "p-privacy")
