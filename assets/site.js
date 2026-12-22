@@ -125,12 +125,13 @@
   if (jobs.length) {
     var sum = function () {
       var on = jobs.filter(function (j) { return j.checked; }), tot = 0;
-      var list = on.map(function (j) { var m = Math.max(0, +j.parentNode.querySelector('[type=number]').value || 0); tot += m; return j.dataset.job + ' (' + m + ' min a day)'; });
+      var list = on.map(function (j) { var m = Math.max(0, +j.closest('.job').querySelector('[type=number]').value || 0); tot += m; var o = j.id === 'jx' && $('#jx-t').value.trim(); return (o || j.dataset.job) + ' (' + m + ' min a day)'; });
       var h = Math.round(tot * 26 / 60);
       $('#sum-h').textContent = h;
       $('#sum-t').textContent = on.length ? on.length + (on.length > 1 ? ' jobs, ' : ' job, ') + tot + ' minutes a day.' : 'Tick the jobs you do yourself. Change the minutes to match your day.';
       $('#sum-a').href = WA + encodeURIComponent(on.length ? 'Hi Autevia. ' + (name.trim() ? 'I run ' + name.trim() + '. ' : '') + 'I do these by hand every day: ' + list.join(', ') + '. What can be automated?' : 'Hi Autevia, I would like to automate some daily work.');
     };
+    $('#jx-t').addEventListener('input', function () { if (this.value.trim()) $('#jx').checked = true; });
     $('.jobs').addEventListener('input', sum); sum();
   }
 

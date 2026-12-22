@@ -20,7 +20,7 @@ LOGO = '<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect
 ORG = [
     {"@type": "Organization", "@id": URL + "#organization", "name": "Autevia", "url": URL,
      "logo": URL + "assets/logo.png", "image": URL + "assets/share.png", "email": "hello@autevia.in", "telephone": "+919654785767",
-     "description": "Autevia automates enquiry replies, bookings, follow-ups, invoices and reports, and builds websites for small businesses in India.",
+     "description": "Autevia automates repeated work such as enquiry replies, bookings, invoices, data entry, approvals and reports, and builds websites for small businesses in India.",
      "areaServed": {"@type": "Country", "name": "India"}, "founder": {"@id": URL + "#founder"},
      "sameAs": ["https://www.instagram.com/autevia_automation"]},
     {"@type": "Person", "@id": URL + "#founder", "name": "Ekansh Jain", "jobTitle": "Founder", "url": URL + "about.html", "worksFor": {"@id": URL + "#organization"}},
@@ -34,7 +34,7 @@ def service(id_, name, stype, path, desc):
 
 
 AUTO_SVC = service(URL + "#automation-service", "Business automation", "Business automation", "automation.html",
-                   "Instant replies on WhatsApp and email, bookings, reminders and follow-ups, leads, invoices and records kept up to date, and daily reports.")
+                   "Automation of repeated work: replies on WhatsApp and email, bookings, reminders and follow-ups, leads, invoices, data entry, approvals and daily reports.")
 WEB_SVC = service(URL + "#websites", "Websites", "Website design and development", "websites.html",
                   "Mobile-first website design, with domain, hosting and business email set up, and Google search and Maps listing basics.")
 
@@ -139,7 +139,7 @@ def bubble(side, text, t=""):
 
 
 FAQ_HOME = [
-    ("What kind of work can you automate?", "Most repetitive tasks: replying to enquiries, bookings and reminders, saving leads, follow-ups, invoices, reports and team alerts. If you do it the same way every day, ask us."),
+    ("What kind of work can you automate?", "Almost any task that repeats, not only WhatsApp: replying to enquiries, bookings and reminders, saving leads, follow-ups, invoices, data entry, approvals, reports and team alerts. If you do it the same way every time, ask us."),
     ("How much does it cost?", "Every project gets a fixed quote after a short call, based on what you need. You know the full price before any work starts."),
     ("How long does it take?", "It depends on scope. You get a delivery date with your quote."),
     ("My type of business is not listed. Can you still help?", "Yes. The clinic, salon, coaching and shop pages are only samples. If customers message you, book with you, order from you or ask for a price, the same work applies: restaurants, gyms, real estate, travel, repairs, events, consultants, wholesalers and more."),
@@ -189,19 +189,20 @@ grid = "".join(f'<li><div class="screen" aria-hidden="true">{inert(SITES[k])}</d
 NOT_LISTED = """<div class="any"><h3>Not one of these? That&rsquo;s fine.</h3><p>These are only samples. If customers message you, book with you, order from you or ask for a price, we can build for you: restaurants, gyms, real estate, travel, repairs, events, consultants, wholesalers and more.</p><a class="btn" href="#contact">Tell us what you do</a></div>"""
 
 HOME = f"""
-<section class="hero"><div class="wrap">
-<div class="hero-t"><h1>Websites and WhatsApp automation for small businesses</h1>
-<div><p class="lead">We build your website, then connect it to WhatsApp and your records, so every enquiry is answered, booked and noted down without anyone lifting a phone.</p>
+<section class="hero soft"><div class="wrap">
+<div class="hero-t"><h1>Websites and automation for small businesses</h1>
+<div><p class="lead">We build your website and automate the work behind it: messages, bookings, invoices, data entry, approvals and reports. If a task repeats, it can run on its own.</p>
 <p class="cta"><a class="btn" href="#contact">Get a fixed quote</a><a class="tlink" href="#services">What we do</a></p></div></div>
-<div class="demo">
+</div></section>
+<section class="demo-s"><div class="wrap"><div class="demo">
 <div class="demo-bar">{namer("nm-hero")}</div>
 <div class="flow">
 <figure class="f-site"><figcaption><b>Your website</b> <span id="hint">Choose a time slot to try it</span></figcaption><div class="browser"><div class="addr" aria-hidden="true"><span id="addr">yourbusiness.in</span></div><div class="view" id="view">{frames}</div></div></figure>
-<figure class="f-phone"><figcaption><b>WhatsApp</b> <span>answers on its own</span></figcaption><div class="phone"><div class="ph-top"><b data-n>Your Business</b></div>
+<figure class="f-phone"><figcaption><b>Automatic reply</b> <span>here on WhatsApp</span></figcaption><div class="phone"><div class="ph-top"><b data-n>Your Business</b></div>
 <div class="ph-chat" id="chat" role="log" aria-label="Sample automatic replies">{bubble("in", "Hello, are you open today?", "9:00")}{bubble("out", "Good morning. Yes, 10 to 2 and 4 to 8. Would you like to book a visit?", "9:00")}</div></div></figure>
 <figure class="f-rec"><figcaption><b>Your records</b> <span>fill themselves in</span></figcaption><div class="rec"><ol id="rec"><li><span>9:00</span><div><b>Enquiry, opening hours</b><i>Answered</i></div></li><li><span>8:45</span><div><b>Reminders for today</b><i>Sent</i></div></li></ol><p class="rec-t"><b id="rec-n">2</b> handled today, <b>0</b> by you</p></div></figure>
 </div>
-<p class="small">A working sample, not a client. Yours is built around your business.</p>
+<p class="small">A working sample, not a client. This shows one automation, a WhatsApp booking. Yours can be any task you repeat, in the tools you already use.</p>
 </div></div></section>
 
 <section class="do" id="services"><div class="wrap">
@@ -209,8 +210,8 @@ HOME = f"""
 <div class="do-grid">
 <div><h3>Websites</h3><p>A site people trust, that says what you offer and makes it easy to reach you.</p>
 <ul><li>Designed for your business, phone first</li><li>Domain, hosting and business email set up</li><li>Google search and Maps basics</li><li>WhatsApp, call and enquiry buttons</li></ul><a class="tlink" href="/websites.html">See website samples</a></div>
-<div><h3>Automation</h3><p>The messages, bookings and bills you handle by hand, done for you in the background.</p>
-<ul><li>Instant replies on WhatsApp and email</li><li>Bookings, reminders and follow-ups</li><li>Invoices, payment reminders and lead lists</li><li>A daily report on your phone</li></ul><a class="tlink" href="/automation.html">See what can be automated</a></div>
+<div><h3>Automation</h3><p>Any task you repeat by hand, done for you in the background. WhatsApp is only one part of it.</p>
+<ul><li>Replies on WhatsApp and email</li><li>Bookings, reminders and follow-ups</li><li>Invoices, payment reminders and reports</li><li>Data entry, approvals and connecting your tools</li></ul><a class="tlink" href="/automation.html">See what can be automated</a></div>
 </div></div></section>
 
 <section class="day soft" id="examples"><div class="wrap">
@@ -259,20 +260,24 @@ JOBS = [
     ("Asking for reviews", "A visit or delivery is done", "the customer gets a link to review you on Google."),
     ("Daily reports", "Every evening, at closing", "sales, leads and bookings land on your WhatsApp in one summary."),
     ("Alerting the team", "A big order or an urgent enquiry comes in", "the right person hears about it straight away."),
+    ("Copying data between tools", "An order, form or bill comes in", "it is entered in your sheet, accounts and CRM together. No retyping."),
+    ("Approvals", "A discount, leave request or payment needs a yes", "the right person gets it on their phone and the decision is recorded."),
 ]
 jobs = "".join(f"""<li class="job"><input type="checkbox" id="j{i}" data-job="{n}"{" checked" if i < 2 else ""}><label for="j{i}"><b>{n}</b><span>{w}, <em>then</em> {t}</span></label>
 <div class="mins"><input type="number" id="m{i}" min="5" max="240" step="5" value="{40 if i == 0 else 20}" inputmode="numeric" aria-label="Minutes a day spent on: {n}"><span>min a day</span></div></li>""" for i, (n, w, t) in enumerate(JOBS))
+jobs += '''<li class="job"><input type="checkbox" id="jx" data-job="Something else"><div><label for="jx"><b>Something else</b></label><input class="other-job" id="jx-t" type="text" maxlength="80" placeholder="Describe the task in a few words" aria-label="Describe the other task"></div>
+<div class="mins"><input type="number" id="mx" min="5" max="240" step="5" value="20" inputmode="numeric" aria-label="Minutes a day spent on the other task"><span>min a day</span></div></li>'''
 
 FAQ_AUTO = [
-    ("What can you automate for my business?", "Most repetitive, same-every-day tasks: replying to enquiries on WhatsApp and email, bookings and reminders, lead capture, follow-ups, invoices and payment reminders, review requests, daily reports and team alerts."),
+    ("What can you automate for my business?", "Almost any task that repeats. Common ones are replies on WhatsApp and email, bookings and reminders, lead capture, follow-ups, invoices and payment reminders, data entry between tools, approvals, daily reports and team alerts. If yours is not on the list, describe it and we will tell you honestly whether it can be automated."),
     ("Which tools does the automation connect to?", "WhatsApp, Gmail, Google Sheets, Instagram, Razorpay, Shopify, Zoho and most other tools small businesses already use in India."),
     ("How much does business automation cost?", "Every automation gets a fixed quote after a short call, based on what you need and how many workflows you want set up. You know the full price before any work starts."),
     ("Do I need to know how to code?", "No. Autevia sets up and tests every workflow for you, and shows you how to make simple changes yourself afterwards."),
 ]
 AUTO = f"""
-<section class="hero sub"><div class="wrap hero-t">
+<section class="hero sub soft"><div class="wrap hero-t">
 <h1>We automate the work you repeat every day</h1>
-<p class="lead">Business automation for small businesses in India. Replies, bookings, follow-ups, invoices and reports run on their own, using the tools you already have. Tick what you do by hand and see what it adds up to.</p></div></section>
+<p class="lead">Business automation for small businesses in India, from WhatsApp replies to invoices, data entry and approvals, using the tools you already have. Tick what you do by hand and see what it adds up to.</p></div></section>
 <section class="jobs"><div class="wrap jobs-grid">
 <ul>{jobs}</ul>
 <aside class="sum" aria-live="polite"><p class="sum-h">By hand, every month</p><p class="sum-n"><b id="sum-h">0</b> hours</p><p id="sum-t">Tick the jobs you do yourself. Change the minutes to match your day.</p><a class="btn" id="sum-a" href="{WA}?text=Hi%20Autevia%2C%20I%20would%20like%20to%20automate%20some%20daily%20work.">Send this list on WhatsApp</a><small>We ticked two to start you off. Counted over 26 working days.</small></aside>
@@ -283,7 +288,7 @@ AUTO = f"""
 {faq(FAQ_AUTO, "Common questions")}
 """
 page("automation.html", "Business Automation for Small Businesses in India | Autevia",
-     "WhatsApp and email automation for small businesses in India: instant replies, bookings, follow-ups, invoices and daily reports. Fixed quote, no code to maintain.",
+     "Business automation for small businesses in India: WhatsApp and email replies, bookings, invoices, data entry, approvals and reports. Fixed quote, no code to maintain.",
      ORG + [AUTO_SVC, crumbs("Business automation", "automation.html"), faq_ld(FAQ_AUTO)], AUTO, "p-auto")
 
 # -------------------------------------------------------------- websites
@@ -302,7 +307,7 @@ FAQ_WEB = [
     ("How long does a website take to build?", "It depends on scope. Your quote includes a delivery date."),
 ]
 WEB = f"""
-<section class="hero sub"><div class="wrap hero-t"><h1>Website design for small businesses, made from scratch</h1>
+<section class="hero sub soft"><div class="wrap hero-t"><h1>Website design for small businesses, made from scratch</h1>
 <div><p class="lead">Below are four samples for four kinds of business in India. Add your name and it appears on all of them.</p>{namer("nm-web", False)}</div></div></section>
 {shown}
 <section class="any-s"><div class="wrap">{NOT_LISTED}</div></section>
@@ -324,14 +329,14 @@ RULES = [
     ("You stay in control", "I show you how to make simple changes yourself, so you are not waiting on me."),
 ]
 ABOUT = f"""
-<section class="hero sub"><div class="wrap hero-t"><h1>Large-company automation, sized for a small business</h1>
+<section class="hero sub soft"><div class="wrap hero-t"><h1>Large-company automation, sized for a small business</h1>
 <div><p class="lead">I&rsquo;m Ekansh Jain. I spent over a decade building automation for large enterprises. I started Autevia to do the same careful work for small businesses in India.</p><p class="cta"><a class="btn" href="#contact">Talk to me</a></p></div></div></section>
-<section class="why soft"><div class="wrap split"><h2>Why Autevia exists</h2><div class="prose"><p>In a large company, software answers the first message, books the slot, sends the bill and adds up the day. People stopped doing most of that by hand years ago.</p><p>A clinic, a salon or a shop has exactly the same jobs, and usually one person doing all of them: reception, appointments, accounts, follow-up and reports.</p><p>That is the gap Autevia works in. A website at the front, automation at the back, built with the same discipline and priced for the size of the business.</p><p><a href="/websites.html">See the websites</a> or <a href="/automation.html">see what can be automated</a>.</p></div></div></section>
-<section class="rules"><div class="wrap split"><h2>How I work with you</h2><dl class="incl">{"".join(f"<div><dt>{h}</dt><dd>{t}</dd></div>" for h, t in RULES)}</dl></div></section>
+<section class="why"><div class="wrap split"><h2>Why Autevia exists</h2><div class="prose"><p>In a large company, software answers the first message, books the slot, sends the bill and adds up the day. People stopped doing most of that by hand years ago.</p><p>A clinic, a salon or a shop has exactly the same jobs, and usually one person doing all of them: reception, appointments, accounts, follow-up and reports.</p><p>That is the gap Autevia works in. A website at the front, automation at the back, built with the same discipline and priced for the size of the business.</p><p><a href="/websites.html">See the websites</a> or <a href="/automation.html">see what can be automated</a>.</p></div></div></section>
+<section class="rules soft"><div class="wrap split"><h2>How I work with you</h2><dl class="incl">{"".join(f"<div><dt>{h}</dt><dd>{t}</dd></div>" for h, t in RULES)}</dl></div></section>
 """
 page("about.html", "About Us | Autevia, by Ekansh Jain",
      "Autevia is run by Ekansh Jain, who spent over a decade building automation for large enterprises and now builds it for small businesses in India.",
      ORG + [{"@type": "AboutPage", "@id": URL + "about.html", "url": URL + "about.html", "name": "About Autevia", "about": {"@id": URL + "#organization"}, "mainEntity": {"@id": URL + "#founder"}}, crumbs("About Us", "about.html")], ABOUT, "p-about")
 
 page("404.html", "Page not found | Autevia", "This page does not exist on autevia.in.", ORG,
-     '<section class="hero sub"><div class="wrap hero-t"><h1>Page not found</h1><p class="lead">There is no page at this address. Go to the <a href="/">homepage</a>.</p></div></section>', "p-404", index=False)
+     '<section class="hero sub soft"><div class="wrap hero-t"><h1>Page not found</h1><p class="lead">There is no page at this address. Go to the <a href="/">homepage</a>.</p></div></section>', "p-404", index=False)
