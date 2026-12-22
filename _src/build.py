@@ -93,7 +93,7 @@ def page(path, title, desc, graph, body, cls="", index=True):
 <body class="{cls}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="wrap">
-<a class="logo" href="/" aria-label="Autevia home">{LOGO}<span>autevia</span></a>
+<a class="logo" href="/" aria-label="Autevia home">{LOGO}<span>Autevia</span></a>
 <nav aria-label="Main">
 <a class="wide"{cur('index.html')} href="/">Home</a>
 <a class="wide"{cur('about.html')} href="/about.html">About Us</a>
@@ -106,7 +106,7 @@ def page(path, title, desc, graph, body, cls="", index=True):
 {contact()}
 </main>
 <footer class="foot"><div class="wrap">
-<a class="logo" href="/" aria-label="Autevia home">{LOGO}<span>autevia</span></a>
+<a class="logo" href="/" aria-label="Autevia home">{LOGO}<span>Autevia</span></a>
 <p>Websites and automation for small businesses in India.</p>
 <ul><li><a href="/automation.html">Business automation</a></li><li><a href="/websites.html">Websites</a></li><li><a href="{home}#packages">Packages</a></li><li><a href="/about.html">About Us</a></li><li><a href="{faq_at}#faq">FAQ</a></li></ul>
 <ul><li><a href="{WA}">WhatsApp +91 96547 85767</a></li><li><a href="mailto:hello@autevia.in">hello@autevia.in</a></li><li><a href="https://instagram.com/autevia_automation">Instagram</a></li></ul>
