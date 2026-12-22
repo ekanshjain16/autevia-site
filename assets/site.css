@@ -115,12 +115,16 @@ figcaption b{font-weight:600;margin-right:4px}figcaption span{color:var(--mute)}
 
 /* The day */
 .day-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:clamp(28px,3vw,44px)}
-.log li{display:grid;grid-template-columns:104px 1fr 1.15fr;gap:10px 40px;padding:26px 0;border-top:1px solid #D7DAE2;align-items:start}
-.log time{color:var(--mute);font-variant-numeric:tabular-nums;line-height:1.75}
-.log h3{font-size:22px}.log li>div>p{color:var(--mute);margin-top:5px;max-width:24em}
-.msg{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px 15px}
-.msg span{font-size:15px;color:var(--acc);font-weight:600}.log .msg p{color:var(--ink);margin-top:2px;max-width:none}
-.day .small{margin-top:10px}
+.log{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.log li{display:grid;grid-template-columns:78px 1fr 1.25fr;gap:4px 28px;padding:15px 28px;align-items:center}
+.log li+li{border-top:1px solid var(--line)}
+.log time{color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.log h3{font-size:17px;letter-spacing:-.005em;line-height:1.35}
+.log li p{color:var(--mute);font-size:15.5px;line-height:1.4;text-wrap:pretty}
+.msg{border-left:2px solid #BFDDCE;padding-left:18px}
+.msg span{display:block;font-size:14px;color:var(--acc);font-weight:600;line-height:1.35}
+.log .msg p{color:var(--ink)}
+.day .small{margin-top:14px;font-size:15px}
 
 /* Samples */
 .looks h2{max-width:15em}.looks .lead{margin-top:16px}
@@ -224,7 +228,7 @@ body{font-size:17px}
 .flow{grid-template-columns:minmax(0,1fr);gap:28px}
 .browser{height:560px}.phone{height:350px}.rec{height:auto}#rec li:nth-child(n+4){display:none}
 .types{gap:3px}.types span{padding:0 8px;font-size:16px}
-.log li{grid-template-columns:minmax(0,1fr);gap:8px;padding:22px 0}.msg{margin-top:6px}
+.log li{grid-template-columns:minmax(0,1fr);gap:3px;padding:16px 18px}.msg{margin-top:8px;padding-left:13px}
 .looks-g{gap:34px}.looks-g .screen{aspect-ratio:.66}
 .pk{grid-template-columns:1fr}.pk .pk-k{text-align:left}
 .job{grid-template-columns:20px 1fr;gap:14px}.mins{grid-column:2;display:none}.job:has(:checked) .mins{display:flex}
