@@ -189,7 +189,7 @@ grid = "".join(f'<li><div class="screen" aria-hidden="true">{inert(SITES[k])}</d
 NOT_LISTED = """<div class="any"><h3>Not one of these? That&rsquo;s fine.</h3><p>These are only samples. If customers message you, book with you, order from you or ask for a price, we can build for you: restaurants, gyms, real estate, travel, repairs, events, consultants, wholesalers and more.</p><a class="btn" href="#contact">Tell us what you do</a></div>"""
 
 HOME = f"""
-<section class="hero soft"><div class="wrap">
+<section class="hero"><div class="wrap">
 <div class="hero-t"><h1>Websites and automation for small businesses</h1>
 <div><p class="lead">We build your website and automate the work behind it: messages, bookings, invoices, data entry, approvals and reports. If a task repeats, it can run on its own.</p>
 <p class="cta"><a class="btn" href="#contact">Get a fixed quote</a><a class="tlink" href="#services">What we do</a></p></div></div>
@@ -214,7 +214,7 @@ HOME = f"""
 <ul><li>Replies on WhatsApp and email</li><li>Bookings, reminders and follow-ups</li><li>Invoices, payment reminders and reports</li><li>Data entry, approvals and connecting your tools</li></ul><a class="tlink" href="/automation.html">See what can be automated</a></div>
 </div></div></section>
 
-<section class="day soft" id="examples"><div class="wrap">
+<section class="day" id="examples"><div class="wrap">
 <div class="day-h"><h2>A working day at <span data-n>your business</span></h2>
 <fieldset class="types"><legend class="vh">Type of business</legend>{"".join(f'<label><input type="radio" name="day-t" value="{k}"{" checked" if k == "clinic" else ""}><span>{v}</span></label>' for k, v in TYPES)}</fieldset></div>
 <ol class="log">{day}</ol>
@@ -229,7 +229,7 @@ HOME = f"""
 {NOT_LISTED}
 </div></section>
 
-<section class="packs soft" id="packages"><div class="wrap">
+<section class="packs" id="packages"><div class="wrap">
 <h2>Packages</h2>
 <div class="pk"><h3>Get online</h3><p>A website, domain, business email and your Google business listing.</p><p class="pk-k">One-time project</p></div>
 <div class="pk"><h3>Automate</h3><p>We find where your time goes, build and test each workflow, and hand it over with support.</p><p class="pk-k">Per workflow</p></div>
@@ -275,14 +275,14 @@ FAQ_AUTO = [
     ("Do I need to know how to code?", "No. Autevia sets up and tests every workflow for you, and shows you how to make simple changes yourself afterwards."),
 ]
 AUTO = f"""
-<section class="hero sub soft"><div class="wrap hero-t">
+<section class="hero sub"><div class="wrap hero-t">
 <h1>We automate the work you repeat every day</h1>
 <p class="lead">Business automation for small businesses in India, from WhatsApp replies to invoices, data entry and approvals, using the tools you already have. Tick what you do by hand and see what it adds up to.</p></div></section>
 <section class="jobs"><div class="wrap jobs-grid">
 <ul>{jobs}</ul>
 <aside class="sum" aria-live="polite"><p class="sum-h">By hand, every month</p><p class="sum-n"><b id="sum-h">0</b> hours</p><p id="sum-t">Tick the jobs you do yourself. Change the minutes to match your day.</p><a class="btn" id="sum-a" href="{WA}?text=Hi%20Autevia%2C%20I%20would%20like%20to%20automate%20some%20daily%20work.">Send this list on WhatsApp</a><small>We ticked two to start you off. Counted over 26 working days.</small></aside>
 </div></section>
-<section class="tools soft"><div class="wrap split"><h2>It works with what you already have</h2><p class="big">WhatsApp, Gmail, Google Sheets, Instagram, Razorpay, Shopify, Zoho, and most other tools a small business in India runs on.</p></div></section>
+<section class="tools"><div class="wrap split"><h2>It works with what you already have</h2><p class="big">WhatsApp, Gmail, Google Sheets, Instagram, Razorpay, Shopify, Zoho, and most other tools a small business in India runs on.</p></div></section>
 <section class="who"><div class="wrap split"><h2>How a project runs</h2>
 <ol class="steps"><li><b>Short call</b>We talk about your business and what eats up your time.</li><li><b>Fixed quote</b>You get the price and a delivery date before any work starts.</li><li><b>Build and test</b>Each workflow is tested against your real tools before it is switched on.</li><li><b>Handover</b>We show you how to make simple changes, and stay on WhatsApp for support.</li></ol></div></section>
 {faq(FAQ_AUTO, "Common questions")}
@@ -298,8 +298,8 @@ SHOWN = [
     ("coaching", "Coaching classes", "Parents compare timings before anything else, so the week&rsquo;s timetable is the homepage. Any class can be tried once."),
     ("shop", "Handloom shop", "The fabric is the reason to buy, so it fills the page, with the price per metre underneath."),
 ]
-shown = "".join(f"""<section class="show{" soft" if i % 2 else ""}"><div class="wrap"><div class="sh-t"><h2>{t}</h2><p>{d}</p></div>
-<div class="pair" aria-hidden="true"><div class="screen lg">{inert(SITES[k])}</div><div class="screen sm">{inert(SITES[k])}</div></div></div></section>""" for i, (k, t, d) in enumerate(SHOWN))
+shown = "".join(f"""<section class="show"><div class="wrap"><div class="sh-t"><h2>{t}</h2><p>{d}</p></div>
+<div class="pair" aria-hidden="true"><div class="screen lg">{inert(SITES[k])}</div><div class="screen sm">{inert(SITES[k])}</div></div></div></section>""" for k, t, d in SHOWN)
 FAQ_WEB = [
     ("What's included in a website?", "Mobile-first design in your brand, a domain, hosting and a business email address, WhatsApp, call and enquiry buttons, and the basics for Google search and Google Maps."),
     ("Can you work with my existing website?", "Yes. Autevia can improve a website you already have, or build a new one and connect it to the automation you need."),
@@ -307,13 +307,13 @@ FAQ_WEB = [
     ("How long does a website take to build?", "It depends on scope. Your quote includes a delivery date."),
 ]
 WEB = f"""
-<section class="hero sub soft"><div class="wrap hero-t"><h1>Website design for small businesses, made from scratch</h1>
+<section class="hero sub"><div class="wrap hero-t"><h1>Website design for small businesses, made from scratch</h1>
 <div><p class="lead">Below are four samples for four kinds of business in India. Add your name and it appears on all of them.</p>{namer("nm-web", False)}</div></div></section>
 {shown}
 <section class="any-s"><div class="wrap">{NOT_LISTED}</div></section>
 <section class="tools"><div class="wrap split"><h2>What you get</h2>
 <dl class="incl"><div><dt>A design that is only yours</dt><dd>Made for phones first, in your colours and your way of talking.</dd></div><div><dt>Domain, hosting and email</dt><dd>Set up for you, including an address like you@yourbusiness.in.</dd></div><div><dt>Found on Google and Maps</dt><dd>Pages built so Google can read them, and your business listing set up where you are eligible.</dd></div><div><dt>One tap to reach you</dt><dd>WhatsApp, call and enquiry buttons on every page.</dd></div></dl></div></section>
-<section class="who soft"><div class="wrap split"><h2>How a project runs</h2>
+<section class="who"><div class="wrap split"><h2>How a project runs</h2>
 <ol class="steps"><li><b>Short call</b>Your business, your pages, your goals.</li><li><b>Fixed quote</b>The price and a delivery date, before any design starts.</li><li><b>Design and build</b>You talk directly to the person building it, on WhatsApp or email.</li><li><b>Launch</b>Domain, hosting and email go live, with WhatsApp support afterwards.</li></ol></div></section>
 {faq(FAQ_WEB, "Common questions")}
 """
@@ -329,14 +329,14 @@ RULES = [
     ("You stay in control", "I show you how to make simple changes yourself, so you are not waiting on me."),
 ]
 ABOUT = f"""
-<section class="hero sub soft"><div class="wrap hero-t"><h1>Large-company automation, sized for a small business</h1>
+<section class="hero sub"><div class="wrap hero-t"><h1>Large-company automation, sized for a small business</h1>
 <div><p class="lead">I&rsquo;m Ekansh Jain. I spent over a decade building automation for large enterprises. I started Autevia to do the same careful work for small businesses in India.</p><p class="cta"><a class="btn" href="#contact">Talk to me</a></p></div></div></section>
 <section class="why"><div class="wrap split"><h2>Why Autevia exists</h2><div class="prose"><p>In a large company, software answers the first message, books the slot, sends the bill and adds up the day. People stopped doing most of that by hand years ago.</p><p>A clinic, a salon or a shop has exactly the same jobs, and usually one person doing all of them: reception, appointments, accounts, follow-up and reports.</p><p>That is the gap Autevia works in. A website at the front, automation at the back, built with the same discipline and priced for the size of the business.</p><p><a href="/websites.html">See the websites</a> or <a href="/automation.html">see what can be automated</a>.</p></div></div></section>
-<section class="rules soft"><div class="wrap split"><h2>How I work with you</h2><dl class="incl">{"".join(f"<div><dt>{h}</dt><dd>{t}</dd></div>" for h, t in RULES)}</dl></div></section>
+<section class="rules"><div class="wrap split"><h2>How I work with you</h2><dl class="incl">{"".join(f"<div><dt>{h}</dt><dd>{t}</dd></div>" for h, t in RULES)}</dl></div></section>
 """
 page("about.html", "About Us | Autevia, by Ekansh Jain",
      "Autevia is run by Ekansh Jain, who spent over a decade building automation for large enterprises and now builds it for small businesses in India.",
      ORG + [{"@type": "AboutPage", "@id": URL + "about.html", "url": URL + "about.html", "name": "About Autevia", "about": {"@id": URL + "#organization"}, "mainEntity": {"@id": URL + "#founder"}}, crumbs("About Us", "about.html")], ABOUT, "p-about")
 
 page("404.html", "Page not found | Autevia", "This page does not exist on autevia.in.", ORG,
-     '<section class="hero sub soft"><div class="wrap hero-t"><h1>Page not found</h1><p class="lead">There is no page at this address. Go to the <a href="/">homepage</a>.</p></div></section>', "p-404", index=False)
+     '<section class="hero sub"><div class="wrap hero-t"><h1>Page not found</h1><p class="lead">There is no page at this address. Go to the <a href="/">homepage</a>.</p></div></section>', "p-404", index=False)
