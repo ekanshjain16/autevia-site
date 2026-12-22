@@ -1,90 +1,90 @@
-/* Four sample websites. Everything is sized in em from .ms-in, so each one
-   scales with its frame and re-lays itself out when the frame is phone-width. */
+/* Four sample websites. They re-lay themselves out to the width of their frame. */
 .ms{container-type:inline-size;height:100%;overflow:hidden;text-align:left}
-.ms-in{position:relative;font-size:1.75cqw;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;line-height:1.35;overflow:hidden}
+.ms-in{position:relative;font-size:clamp(11.500px,1.9cqw,18px);min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;line-height:1.45;overflow:hidden}
 .ms button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:inherit;cursor:pointer}
-.ms button:focus-visible{outline:3px solid #1A1640;outline-offset:2px}
-.ms-top{display:flex;align-items:center;gap:1.5em;padding:1.3em 2em;position:relative}
-.ms-top b{font-size:1.35em;font-weight:400;line-height:1.15;margin-right:auto;overflow-wrap:anywhere}
-.ms-nav{white-space:nowrap}
-.ms-cta{padding:.45em 1em;white-space:nowrap}
-.ms-h{position:relative}
-.ms-foot{margin-top:auto;display:flex;justify-content:space-between;gap:2em;padding:1em 2em;font-size:.95em}
+.ms button:focus-visible{outline:2px solid #15152B;outline-offset:2px}
+.ms-top{position:relative;display:flex;align-items:center;gap:1.6em;padding:1.35em 2.2em}
+.ms-top b{font-size:1.25em;line-height:1.2;margin-right:auto;overflow-wrap:anywhere}
+.ms-nav{display:flex;gap:1.6em;white-space:nowrap}
+.ms-cta{padding:.45em 1.1em;border-radius:.35em;white-space:nowrap;font-weight:550}
+.ms-h{text-wrap:balance}
+.ms-p{margin-top:.9em;max-width:30em}
 
-/* Shop */
-.ms-shop .ms-in{background:#FFC21A;color:#5A1206}
-.ms-shop b,.ms-shop .ms-h{font-family:Shrikhand,"Yatra One",serif}
-.ms-shop .ms-cta{background:#5A1206;color:#FFE9B0}
-.ms-shop .ms-h{font-size:4.1em;line-height:1.02;text-align:center;color:#C8281A;padding:.15em .5em 0}
-.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:0 1em;padding:.6em 3em 0;position:relative;flex:1;align-items:end}
-.shelf::after{content:"";position:absolute;left:0;right:0;bottom:3.2em;height:1.1em;background:#C8281A;border-bottom:.35em solid #8E1A10}
-.ms .jar{display:grid;grid-template-columns:auto auto;justify-content:center;gap:0 .7em;align-items:baseline;position:relative;z-index:1}
-.jar svg{grid-column:1/-1;width:9.6em;margin:0 auto 1.35em;display:block;transform-origin:50% 100%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
-.jar:hover svg{transform:translateY(-.5em) rotate(-3deg)}
-.jar b{font-size:1.25em;font-weight:400;line-height:1.6}.jar span{font-weight:700}
-.ms-shop .ms-foot{background:#C8281A;color:#FFE9B0;margin-top:.9em}
+.ms-clinic .ms-in{background:#fff;color:#14264A}
+.ms-clinic .ms-top b{font-weight:650}.ms-clinic .ms-cta{background:#1D4ED8;color:#fff}
+.cl{flex:1;display:grid;grid-template-columns:1.05fr 1fr;gap:2.4em;align-items:center;padding:1.6em 2.2em 2.2em;background:#F1F5FC}
+.ms-clinic .ms-h{font-size:3.3em;font-weight:560;line-height:1.02;letter-spacing:-.03em}
+.ms-clinic .ms-p{color:#42536F}
+.book{background:#fff;border:1px solid #D5DFF0;border-radius:.6em;padding:1.4em}
+.book>p{display:flex;justify-content:space-between;margin-bottom:1em}.book>p b{font-weight:650}
+.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:.55em}
+.ms .slot{border:1px solid #BFD0F0;border-radius:.4em;padding:.6em .3em;text-align:center;font-weight:600;color:#1D4ED8;transition:background .15s,color .15s}
+.ms button.slot:hover,.ms button.slot.on{background:#1D4ED8;color:#fff}
+.ms .slot.off{border-color:#E6EAF2;color:#66738A;text-decoration:line-through;font-weight:400}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6em;padding:1.3em 2.2em 1.5em;color:#42536F}
+.facts b{display:block;color:#14264A;font-weight:650}
 
-/* Clinic */
-.ms-clinic .ms-in{background:#E3EEFB;color:#0C2A6B}
-.ms-clinic .ms-top b{font-weight:750;font-stretch:112%}
-.ms-clinic .ms-cta{background:#1550DB;color:#fff;border-radius:99em}
-.cl-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:2em;padding:1.4em 2em;align-items:center;flex:1}
-.ms-clinic .ms-h{font-size:3.5em;font-weight:650;line-height:1;letter-spacing:-.025em;font-stretch:96%}
-.cl-sub{margin:1.6em 0 .6em;font-weight:600}
-.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:.55em}
-.ms .slot{background:#fff;border-radius:.6em;padding:.7em .4em;text-align:center;font-weight:650;color:#1550DB;transition:background .15s,color .15s}
-.ms button.slot:hover{background:#1550DB;color:#fff}
-.ms .slot.off{background:none;color:#4F679A;text-decoration:line-through;font-weight:400}
-.smile{width:100%;max-width:23em;justify-self:center}
-.ms-clinic .ms-foot{border-top:1px solid #BCD0EC}
+.ms-salon .ms-in{background:#F6F2F0;color:#3A2620}
+.ms-salon .ms-top b,.ms-salon .ms-h{font-family:Marcellus,"Anek Latin",serif;font-weight:400}
+.ms-salon .ms-cta{background:#3A2620;color:#fff}
+.ms-salon .ms-nav{display:none}
+.hair{position:absolute;right:0;top:0;height:100%;width:42%}
+.sa{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;width:58%;padding:1.6em 1.6em 1.8em 2.2em;gap:1.6em}
+.ms-salon .ms-h{font-size:3em;line-height:1.08}
+.ms .svc{display:grid;grid-template-columns:1fr auto 4.4em;gap:1em;width:100%;align-items:baseline;padding:.62em 0;border-top:1px solid #D9CCC5;transition:color .15s}
+.ms .svc:hover,.ms .svc.on{color:#9A4F31}
+.svc b{font-weight:600}.svc i{font-style:normal;color:#7A625A}.svc span{text-align:right}
 
-/* Salon */
-.ms-salon .ms-in{background:#2A0D1C;color:#FBE3D3}
-.ms-salon b,.ms-salon .ms-h{font-family:"Rozha One",serif;font-weight:400}
-.hair{position:absolute;right:0;top:0;height:100%;width:54%}
-.ms-salon .ms-cta{border:1px solid #FBE3D3;background:#2A0D1C}
-.ms-salon .ms-nav{position:relative}
-.ms-salon .ms-h{font-size:5em;line-height:.95;padding:.35em .4em .3em}
-.svcs{position:relative;width:52%;margin:auto 0 1.6em;padding:0 2em}
-.ms .svc{display:grid;grid-template-columns:1fr auto 4.2em;gap:1em;width:100%;align-items:baseline;padding:.55em 0;border-top:1px solid #6E3A4A;transition:padding .2s}
-.ms .svc:hover{padding-left:.6em;color:#F7C98B}
-.svc b{font-size:1.3em}.svc i{font-style:normal;color:#D9A892}.svc span{text-align:right;font-weight:600}
+.ms-coach .ms-in{background:#fff;color:#12343B}
+.ms-coach .ms-top{border-bottom:1px solid #DCE5E6}
+.ms-coach .ms-top b{font-weight:700}.ms-coach .ms-cta{background:#0F4C58;color:#fff}
+.co{padding:1.8em 2.2em 1.4em}
+.ms-coach .ms-h{font-size:2.7em;font-weight:560;line-height:1.05;letter-spacing:-.025em;max-width:15em}
+.ms-coach .ms-p{color:#4A666B}
+.tt{display:grid;grid-template-columns:1.9fr repeat(6,1fr);margin:auto 2.2em 0;border:1px solid #CBD8DA;border-width:1px 0 0 1px}
+.tt>*{border:1px solid #CBD8DA!important;border-width:0 1px 1px 0!important;padding:.75em .6em!important;box-sizing:border-box}
+.tt .hd{text-align:center;color:#4A666B;padding:.45em!important}.tt>b{font-weight:600;padding-left:.9em!important}
+.ms .cell{text-align:center;font-weight:650;background:#E4F0F0;transition:background .15s,color .15s}
+.ms button.cell:hover,.ms button.cell.on{background:#0F4C58;color:#fff}
+.cell small{font-size:.8em;font-weight:500;margin-left:.2em}.ms .cell.none{background:none}
+.tt-note{padding:1em 2.2em 1.5em;color:#4A666B}
 
-/* Coaching */
-.ms-coach .ms-in{background-color:#FCFDFF;background-image:linear-gradient(90deg,transparent 4.6em,#F0A3A3 4.6em,#F0A3A3 4.75em,transparent 4.75em),repeating-linear-gradient(transparent 0 1.93em,#C9DBF5 1.93em 2em);color:#14275F;padding-left:4.5em}
-.ms-coach .ms-top b{font-weight:800;font-stretch:80%;font-size:1.6em}
-.ms-coach .ms-cta{background:#14275F;color:#fff}
-.ms-coach .ms-h{font-size:4.6em;font-weight:800;font-stretch:76%;line-height:1;letter-spacing:-.015em;padding:.3em .45em}
-.circ{position:relative;white-space:nowrap;margin-right:.18em}
-.circ svg{position:absolute;left:-6%;top:-8%;width:112%;height:122%;overflow:visible}
-.batches{padding:0 2em 1.8em;margin-top:auto;position:relative;z-index:1;width:68%;box-sizing:border-box}
-.ms .batch{display:grid;grid-template-columns:1.4fr 1.1fr .8fr auto;gap:1em;align-items:baseline;width:100%;padding:.65em .8em;background:#fff;border:1px solid #14275F;margin-top:-1px;transition:background .15s}
-.ms .batch:hover{background:#FFF2A8}
-.batch b{font-weight:750}.batch i{font-style:normal}.batch span{color:#C41F1F;font-weight:650;white-space:nowrap}
-.sums{position:absolute;right:2em;bottom:1.8em;width:17em}
+.ms-shop .ms-in{background:#FCFCFA;color:#262A33}
+.ms-shop .ms-top b,.ms-shop .ms-h{font-family:Rasa,"Anek Latin",serif;font-weight:500}
+.ms-shop .ms-top b{font-size:1.6em}.ms-shop .ms-cta{border:1px solid #262A33}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:2em;padding:1.2em 2.2em 1.6em}
+.ms-shop .ms-h{font-size:3.6em;line-height:.95;letter-spacing:-.015em;max-width:9em}
+.ms-shop .ms-p{color:#5A5F6B;max-width:15em;margin:0}
+.cloths{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:1.1em;padding:0 2.2em 1.7em}
+.ms .cloth{display:flex;flex-direction:column}
+.cloth svg{flex:1;min-height:8em;width:100%;height:0;margin-bottom:.7em;transition:opacity .15s}
+.ms .cloth:hover svg,.ms .cloth.on svg{opacity:.8}
+.cloth b{font-weight:650}.cloth span{color:#5A5F6B}
 
-/* Phone-width frames */
-@container (max-width:520px){
-.ms-in{font-size:3.7cqw}
-.ms-nav{display:none}
-.ms-top{padding:1.1em 1.2em}
-.ms-foot{flex-direction:column;gap:.1em;padding:.9em 1.2em}
-.ms-shop .ms-h{font-size:2.75em;padding:.2em .4em}
-.shelf{grid-template-columns:1fr 1fr;gap:.8em 1em;padding:.8em 1em .6em;align-content:center}
-.shelf::after{display:none}
-.jar svg{width:8.4em;margin-bottom:.2em}
-.ms-shop .ms-foot{margin-top:.4em}
-.cl-grid{grid-template-columns:1fr;align-content:center;gap:1.4em;padding:.4em 1.2em 1.2em}
-.smile{grid-row:1;max-width:13em;justify-self:start}
-.ms-clinic .ms-h{font-size:2.7em}
-.cl-sub{margin-top:1.1em}
-.ms-salon .ms-h{font-size:3.5em;padding:.5em .36em}
-.hair{width:100%;opacity:.75}
-.svcs{width:auto;margin:auto 0 0;padding:.6em 1.2em 1.4em;background:#2A0D1C}
-.ms-coach .ms-in{padding-left:2em;background-image:linear-gradient(90deg,transparent 1.7em,#F0A3A3 1.7em,#F0A3A3 1.8em,transparent 1.8em),repeating-linear-gradient(transparent 0 1.93em,#C9DBF5 1.93em 2em)}
-.ms-coach .ms-h{font-size:3.3em;padding:.3em .3em}
-.batches{width:auto;padding:0 1.2em 1.4em 1em}
-.ms .batch{grid-template-columns:1fr auto;gap:.1em 1em}
-.batch b{grid-column:1/-1}.batch span{grid-row:2;grid-column:2}.batch i:nth-of-type(2){grid-row:3}
-.sums{position:static;width:11em;margin:0 auto .6em 1em}
+.ms-other .ms-in{background:#F4F5F7;color:#23262F}
+.ms-other .ms-top{background:#fff}.ms-other .ms-top b{font-weight:650}.ms-other .ms-cta{background:#23262F;color:#fff}
+.ot{flex:1;display:grid;grid-template-columns:1.15fr 1fr;gap:2.4em;align-items:center;padding:1.6em 2.2em 2.4em}
+.ms-other .ms-h{font-size:3.3em;font-weight:560;line-height:1.03;letter-spacing:-.03em;overflow-wrap:anywhere}
+.ms-other .ms-h::first-letter{text-transform:uppercase}
+.ms-other .ms-p{color:#5B5F6C}
+.needs>p{font-weight:650;margin-bottom:.8em}
+.ms .need{display:block;width:100%;background:#fff;border:1px solid #D9DCE3;border-radius:.5em;padding:.95em 1.2em;margin-top:.6em;transition:border-color .15s}
+.ms .need:hover,.ms .need.on{border-color:#23262F}
+.need b{display:block;font-weight:600}.need i{font-style:normal;color:#5B5F6C}
+
+@container (max-width:460px){
+.ot{grid-template-columns:1fr;padding:1.6em 1.4em;gap:1.8em;align-content:center}.ms-other .ms-h{font-size:2.7em}
+.ms-in{font-size:clamp(9px,3.75cqw,15px)}
+.ms-nav{display:none}.ms-top{padding:1.2em 1.4em}
+.cl{grid-template-columns:1fr;gap:1.6em;padding:1.6em 1.4em;align-content:center}
+.ms-clinic .ms-h,.ms-shop .ms-h{font-size:2.7em}
+.facts{grid-template-columns:1fr;gap:.5em;padding:1.1em 1.4em}.facts p+p+p{display:none}
+.hair{width:100%;height:31%;top:auto;bottom:0}
+.sa{width:auto;padding:1.2em 1.4em;justify-content:flex-start}
+.ms-salon .ms-h{font-size:2.4em}
+.co{padding:1.5em 1.4em 1.2em}.ms-coach .ms-h{font-size:2.2em}
+.tt{margin:0 1.4em;grid-template-columns:1fr 1fr 1fr}.tt .hd,.tt .none{display:none}.tt>b{grid-column:1/-1}
+.tt-note{padding:1em 1.4em}
+.sh{display:block;padding:1em 1.4em 1.3em}.ms-shop .ms-p{margin-top:.7em;max-width:none}
+.cloths{grid-template-columns:1fr 1fr;padding:0 1.4em 1.4em}
 }
