@@ -206,19 +206,21 @@ strip = "".join(f'<li class="st-{k}"><div class="screen" aria-hidden="true">{ine
 HOME = f"""
 <section class="hero">
 <div class="wrap hero-top">
-<h1>Type your shop&rsquo;s name. Watch&nbsp;it&nbsp;open.</h1>
-<div class="hero-side">{namer("nm-hero")}
-<p>We build websites and WhatsApp automation for small businesses in India. This is what both could look like with your name on them.</p></div>
+<div><h1>Websites and WhatsApp automation for small businesses</h1>
+<p class="lead">Autevia builds your website, then sets up automatic replies, bookings, bills and reminders behind it. Customers get an answer straight away, and you get your day back.</p>
+<p class="cta"><a class="plate" href="#contact">Get a fixed quote</a> <a class="tlink" href="#services">See what we do</a></p></div>
+<div class="hero-side demo"><p class="demo-h">Try it on your own business</p>{namer("nm-hero")}
+<p>Your name goes on the sample shop below. Tap its website and watch the phone reply.</p></div>
 </div>
 <div class="front">
-<div class="sign"><p class="sign-name" data-n data-fit>Your name here</p><p class="sign-sub" id="sign-sub">Pickles, masala, papad</p></div>
+<div class="sign"><p class="sign-name" data-n data-fit>Your name here</p><p class="sign-sub" id="sign-sub">A sample shop. Type your business name above.</p></div>
 <div class="bay">
 <div class="pillar" aria-hidden="true">{NIMBU}</div>
 <div class="inside">
 <div class="tube" aria-hidden="true"></div>
 <div class="things">
-<figure class="browser"><figcaption>Your website. <b id="hint">Tap a jar and watch the phone.</b></figcaption><div class="addr" aria-hidden="true"><span id="addr">yournamehere.in</span></div><div class="view" id="view">{frames}</div></figure>
-<figure class="phone"><figcaption>Your automation.</figcaption><div class="ph-in"><div class="ph-top"><span class="ph-dot" id="ph-dot" aria-hidden="true">Y</span><span><b data-n>Your name here</b><small>replies automatically</small></span></div>
+<figure class="browser"><figcaption>We build this website. <b id="hint">Tap a jar and watch the phone.</b></figcaption><div class="addr" aria-hidden="true"><span id="addr">yournamehere.in</span></div><div class="view" id="view">{frames}</div></figure>
+<figure class="phone"><figcaption>And this automation.</figcaption><div class="ph-in"><div class="ph-top"><span class="ph-dot" id="ph-dot" aria-hidden="true">Y</span><span><b data-n>Your name here</b><small>replies automatically</small></span></div>
 <div class="ph-chat" id="chat" role="log" aria-label="Sample automatic replies">{bubble("in", "Hello, are you open now?", "9:00")}{bubble("out", "Good morning! Yes, open till 9 PM. What can we get you?", "9:00")}</div></div></figure>
 </div>
 <div class="shutter" aria-hidden="true"><div></div></div>
@@ -230,8 +232,19 @@ HOME = f"""
 <div class="road" aria-hidden="true"></div>
 </section>
 
-<section class="looks" id="services"><div class="wrap">
-<h2>No two shops on a street look alike. Your website shouldn&rsquo;t either.</h2>
+<section class="do" id="services"><div class="wrap">
+<h2>We do two things.</h2>
+<div class="do-grid">
+<div class="n-blue"><h3>We build your website</h3><p>So people who search for you find a proper page, see what you offer and can reach you in one tap.</p>
+<ul><li>Designed for your business, phone first</li><li>Domain, hosting and business email set up</li><li>Google search and Maps basics</li><li>WhatsApp, call and enquiry buttons</li></ul><a href="/websites.html">More about websites</a></div>
+<div class="n-red"><h3>We automate your daily work</h3><p>So the messages, bookings and bills you handle by hand every day take care of themselves.</p>
+<ul><li>Instant replies on WhatsApp and email</li><li>Bookings, reminders and follow-ups</li><li>Invoices, payment reminders and lead lists</li><li>A daily report on your phone</li></ul><a href="/automation.html">More about automation</a></div>
+</div>
+<p class="do-foot">Take one or both. You get a fixed price in writing before any work starts, and you deal directly with the person building it.</p>
+</div></section>
+
+<section class="looks"><div class="wrap">
+<h2>Websites that look like your business, not like a template.</h2>
 <p class="lead">We draw each one from scratch around what your customers come for: a time slot, a price list, a batch timing, a jar of pickle. These four are samples we made for this page.</p>
 </div>
 <ul class="strip" tabindex="0" aria-label="Sample websites">{strip}</ul>
@@ -239,15 +252,15 @@ HOME = f"""
 </section>
 
 <section class="day" id="examples">
-<div class="wrap day-head"><h2>One ordinary Tuesday at <span data-n>your shop</span>.</h2>
-<p class="lead">This is the automation half. Scroll from opening to closing and count how often you had to stop what you were doing.</p>{namer("nm-day")}</div>
+<div class="wrap day-head"><h2>What automation does in one day at <span data-n>your shop</span>.</h2>
+<p class="lead">Scroll from opening to closing. Everything here is sent, saved or booked without you touching the phone.</p>{namer("nm-day")}</div>
 <div class="day-body">{CLOCK}<ol>{events}</ol></div>
 <div class="day-end"><div class="wrap"><p>Sample messages and numbers. Yours are built around how you already work.</p><a class="plate" href="/automation.html">See everything we can automate</a></div></div>
 </section>
 
 <section class="night" id="packages"><div class="wrap">
 <div class="rate">
-<h2>Rate list</h2>
+<h2>Packages</h2>
 <div class="rrow"><h3>Get online</h3><p>A website, domain, business email and your Google business listing.</p><p class="rp">One-time project</p></div>
 <div class="rrow"><h3>Automate</h3><p>We find where your time goes, build and test each workflow, and hand it over with support.</p><p class="rp">Per workflow</p></div>
 <div class="rrow"><h3>Grow</h3><p>Website and automation together, kept up to date and improved every month.</p><p class="rp">Monthly plan</p></div>
@@ -291,8 +304,8 @@ CHITS = [("Reply to 14 messages", "#FFFDF6", -2, 2), ("Remind tomorrow's booking
 SPIKE = '<div class="spike" aria-hidden="true"><i></i>' + "".join(f'<p style="background:{c};transform:rotate({r}deg);margin-left:{m}%">{t}</p>' for t, c, r, m in CHITS) + '<b></b></div>'
 AUTO = f"""
 <section class="sub-hero"><div class="wrap hero-top"><div>
-<h1>If you do it every day, it can run on its own.</h1>
-<p class="lead">Business automation for small businesses in India: replies, bookings, follow-ups, invoices and reports, connected to the tools you already use. Tick what you do by hand and see what it adds up to.</p></div>{SPIKE}</div></section>
+<h1>We automate the work you repeat every day.</h1>
+<p class="lead">Business automation for small businesses in India. Replies, bookings, follow-ups, invoices and reports run on their own, using the tools you already have. Tick what you do by hand and see what it adds up to.</p></div>{SPIKE}</div></section>
 <section class="jobs"><div class="wrap jobs-grid">
 <ul>{jobs}</ul>
 <aside class="sum" aria-live="polite"><p class="sum-h">By hand, every month</p><p class="sum-n"><b id="sum-h">0</b> hours</p><p id="sum-t">Tick the jobs you do yourself. Change the minutes to match your day.</p><a class="plate" id="sum-a" href="{WA}?text=Hi%20Autevia%2C%20I%20would%20like%20to%20automate%20some%20daily%20work.">Send this list on WhatsApp</a><small>We ticked two to start you off. Counted over 26 working days.</small></aside>
@@ -322,8 +335,8 @@ FAQ_WEB = [
     ("How long does a website take to build?", "It depends on scope. Your quote includes a delivery date."),
 ]
 WEB = f"""
-<section class="sub-hero"><div class="wrap hero-top"><h1>Four shops, four websites, nothing in common.</h1>
-<div class="hero-side">{namer("nm-web", True)}<p>Website design for small businesses in India. Type your name and it goes on all four. They are samples we made for this page.</p></div></div></section>
+<section class="sub-hero"><div class="wrap hero-top"><h1>Website design for small businesses, drawn from scratch.</h1>
+<div class="hero-side">{namer("nm-web", True)}<p>Below are four sample websites for four kinds of business in India. Type your name and it goes on all of them.</p></div></div></section>
 {shown}
 <section class="tools"><div class="wrap split"><h2>What you get with yours</h2>
 <dl class="incl"><div><dt>A design that is only yours</dt><dd>Made for phones first, in your colours and your way of talking.</dd></div><div><dt>Domain, hosting and email</dt><dd>Set up for you, including an address like you@yourbusiness.in.</dd></div><div><dt>Found on Google and Maps</dt><dd>Pages built so Google can read them, and your business listing set up where you are eligible.</dd></div><div><dt>One tap to reach you</dt><dd>WhatsApp, call and enquiry buttons on every page.</dd></div></dl></div></section>

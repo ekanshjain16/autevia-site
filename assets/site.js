@@ -52,14 +52,16 @@
     if ($('#addr')) $('#addr').textContent = slug + '.in';
     if ($('#ph-dot')) $('#ph-dot').textContent = (n || 'Y').charAt(0).toUpperCase();
     if ($('#ck-name')) $('#ck-name').textContent = (n || 'Your name here').slice(0, 18);
+    subline();
     fit();
   }
+  function subline() { if ($('#sign-sub')) $('#sign-sub').textContent = name.trim() ? T[type].sub : 'A sample ' + T[type].label + '. Type your business name above.'; }
   function paintType(first) {
     var t = T[type];
     document.body.className = document.body.className.replace(/\s?t-\w+/g, '') + ' t-' + type;
     $$('[name$="-t"]').forEach(function (r) { r.checked = r.value === type; });
     $$('.site').forEach(function (s) { s.hidden = s.dataset.site !== type; });
-    if ($('#sign-sub')) { $('#sign-sub').textContent = t.sub; $('#hint').textContent = t.hint; }
+    if ($('#sign-sub')) { subline(); $('#hint').textContent = t.hint; }
     $$('[data-d]').forEach(function (e) { e.textContent = t.d[e.dataset.d]; });
     if (chat && !(first && type === 'shop')) {
       stop(); chat.textContent = '';
