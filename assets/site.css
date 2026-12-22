@@ -106,11 +106,12 @@ figcaption b{font-weight:600;margin-right:4px}figcaption span{color:var(--mute)}
 
 /* What we do */
 .do{border-top:1px solid var(--line)}
-.do-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 96px;margin-top:clamp(32px,3.4vw,52px)}
+.do-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:clamp(28px,3vw,44px)}
+.do-grid>div{background:var(--soft);border-radius:14px;padding:clamp(24px,3.2vw,46px);padding-bottom:clamp(18px,2.4vw,34px)}
 .do-grid h3{font-size:clamp(26px,2.3vw,32px);letter-spacing:-.025em}
 .do-grid p{color:var(--mute);margin-top:8px;font-size:19px;max-width:27em}
 .do-grid ul{margin:24px 0 14px}
-.do-grid li{border-top:1px solid var(--line);padding:13px 0;font-weight:500}
+.do-grid li{border-top:1px solid #D7DAE2;padding:13px 0;font-weight:500}
 
 /* The day */
 .day-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:clamp(28px,3vw,44px)}
@@ -206,7 +207,7 @@ figcaption b{font-weight:600;margin-right:4px}figcaption span{color:var(--mute)}
 .phone,.rec{height:400px}
 .any{grid-template-columns:1fr 1.4fr}.any .btn{justify-self:start}
 .demo-bar .namer{grid-template-columns:auto 1fr}.demo-bar .types{grid-column:1/-1;justify-content:flex-start}
-.split,.do-grid{gap:36px 56px}.hero-t{gap:24px 48px}
+.split{gap:36px 56px}.do-grid{gap:20px}.hero-t{gap:24px 48px}
 .jobs-grid{grid-template-columns:1fr 290px;gap:40px}
 }
 @media (max-width:760px){
