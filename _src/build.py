@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes index.html, automation.html, websites.html and 404.html.
+"""Writes index.html, automation.html, websites.html, about.html and 404.html.
 Run from the repo root: python3 _src/build.py
 CSS and JS are plain files in /assets and are not generated."""
 import hashlib, json, pathlib, sys
@@ -23,7 +23,7 @@ ORG = [
      "description": "Autevia automates enquiry replies, bookings, follow-ups, invoices and reports, and builds websites for small businesses in India.",
      "areaServed": {"@type": "Country", "name": "India"}, "founder": {"@id": URL + "#founder"},
      "sameAs": ["https://www.instagram.com/autevia_automation"]},
-    {"@type": "Person", "@id": URL + "#founder", "name": "Ekansh Jain", "jobTitle": "Founder", "worksFor": {"@id": URL + "#organization"}},
+    {"@type": "Person", "@id": URL + "#founder", "name": "Ekansh Jain", "jobTitle": "Founder", "url": URL + "about.html", "worksFor": {"@id": URL + "#organization"}},
     {"@type": "WebSite", "@id": URL + "#website", "url": URL, "name": "Autevia", "inLanguage": "en", "publisher": {"@id": URL + "#organization"}},
 ]
 
@@ -55,6 +55,8 @@ def faq(qs, title):
 
 
 def page(path, title, desc, graph, body, cls="", index=True):
+    faq_at = "" if 'id="faq"' in body else "/"
+    cur = lambda p: ' aria-current="page"' if p == path else ""
     url = URL + ("" if path == "index.html" else path)
     sub = path != "index.html"
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
@@ -93,11 +95,11 @@ def page(path, title, desc, graph, body, cls="", index=True):
 <header class="bar"><div class="wrap">
 <a class="logo" href="/" aria-label="Autevia home">{LOGO}<span>autevia</span></a>
 <nav aria-label="Main">
-<details class="dd"><summary>Services</summary><div>
-<a href="/">Home</a><a href="/automation.html">Business automation</a><a href="/websites.html">Websites</a></div></details>
-<a class="wide" href="{home}#packages">Packages</a>
-<a class="wide" href="#faq">FAQ</a>
-<a class="plate" href="#contact">Get a quote</a>
+<a class="wide"{cur('index.html')} href="/">Home</a>
+<a class="wide"{cur('about.html')} href="/about.html">About Us</a>
+<details class="dd"><summary><span class="d-only">Services</span><span class="m-only">Menu</span></summary><div>
+<a class="m-only"{cur('index.html')} href="/">Home</a><a class="m-only"{cur('about.html')} href="/about.html">About Us</a><a{cur('automation.html')} href="/automation.html">Business automation</a><a{cur('websites.html')} href="/websites.html">Websites</a><a href="{home}#packages">Packages</a></div></details>
+<a class="plate" href="#contact">Contact Us</a>
 </nav></div></header>
 <main id="main">
 {body}
@@ -106,7 +108,7 @@ def page(path, title, desc, graph, body, cls="", index=True):
 <footer class="foot"><div class="wrap">
 <a class="logo" href="/" aria-label="Autevia home">{LOGO}<span>autevia</span></a>
 <p>Websites and automation for small businesses in India.</p>
-<ul><li><a href="/automation.html">Business automation</a></li><li><a href="/websites.html">Websites</a></li><li><a href="{home}#packages">Packages</a></li></ul>
+<ul><li><a href="/automation.html">Business automation</a></li><li><a href="/websites.html">Websites</a></li><li><a href="{home}#packages">Packages</a></li><li><a href="/about.html">About Us</a></li><li><a href="{faq_at}#faq">FAQ</a></li></ul>
 <ul><li><a href="{WA}">WhatsApp +91 96547 85767</a></li><li><a href="mailto:hello@autevia.in">hello@autevia.in</a></li><li><a href="https://instagram.com/autevia_automation">Instagram</a></li></ul>
 <small>&copy; 2026 Autevia</small>
 </div></footer>
@@ -139,6 +141,8 @@ METER = """<svg class="meter" viewBox="0 0 70 110" aria-hidden="true"><path d="M
 def bubble(side, text, t=""):
     return f'<div class="bub {side}">{text}{f"<small>{t}</small>" if t else ""}</div>'
 
+
+VCARD = f'''<div class="vcard"><p class="vc-l">{LOGO}</p><p class="vc-n">Ekansh Jain</p><p>Founder, Autevia</p><p class="vc-c"><a href="{WA}">+91 96547 85767</a><br><a href="mailto:hello@autevia.in">hello@autevia.in</a></p></div>'''
 
 FAQ_HOME = [
     ("What kind of work can you automate?", "Most repetitive tasks: replying to enquiries, bookings and reminders, saving leads, follow-ups, invoices, reports and team alerts. If you do it the same way every day, ask us."),
@@ -251,9 +255,9 @@ HOME = f"""
 </div></div></section>
 
 <section class="night who" id="about"><div class="wrap split">
-<div class="vcard"><p class="vc-l">{LOGO}</p><p class="vc-n">Ekansh Jain</p><p>Founder, Autevia</p><p class="vc-c"><a href="{WA}">+91 96547 85767</a><br><a href="mailto:hello@autevia.in">hello@autevia.in</a></p></div>
+{VCARD}
 <div><h2>You talk to the person who builds it.</h2>
-<p class="lead">I spent over a decade building automation for large enterprises. Autevia brings that same discipline to small businesses, at a size and price that fits them.</p>
+<p class="lead">I spent over a decade building automation for large enterprises. Autevia brings that same discipline to small businesses, at a size and price that fits them. <a href="/about.html">More about Autevia</a></p>
 <ol class="steps"><li><b>We talk.</b> A short call or WhatsApp chat about your business.</li><li><b>You get it in writing.</b> Scope, delivery date and a fixed price.</li><li><b>You see it working.</b> We build a first version and refine it with you.</li><li><b>It goes live.</b> We stay on hand for updates, fixes and new ideas.</li></ol></div>
 </div></section>
 {faq(FAQ_HOME, "Before you ask")}
@@ -331,5 +335,31 @@ page("websites.html", "Website Design for Small Businesses in India | Autevia",
      "Mobile-first website design for small businesses in India, with domain, hosting, business email and Google basics set up. Fixed quote before work starts.",
      ORG + [WEB_SVC, crumbs("Websites", "websites.html"), faq_ld(FAQ_WEB)], WEB, "p-web")
 
+# ----------------------------------------------------------------- about
+DESKS = ["Reception", "Appointments", "Accounts", "Sales follow-up", "Daily reports"]
+NOTICES = [
+    ("n-red", "Fixed rates only", "You know the full price before any work starts. It is one figure, in writing."),
+    ("n-white", "Date on the bill", "Your delivery date comes with the quote, not after it."),
+    ("n-blue", "Ask for the owner", "You deal with me directly, on WhatsApp or email, from the first call to after launch."),
+    ("n-green", "Customers may touch the machines", "I show you how to make simple changes yourself, so you are not stuck waiting for me."),
+]
+ABOUT = f"""
+<section class="sub-hero ab-hero"><div class="wrap hero-top"><div>
+<h1>Big-company automation, cut to shop size.</h1>
+<p class="lead">I&rsquo;m Ekansh Jain. I spent over a decade building automation for large enterprises. I started Autevia to do the same careful work for small businesses in India.</p></div>
+{VCARD}</div><div class="ab-counter" aria-hidden="true"></div></section>
+<section class="desks"><div class="wrap">
+<h2>A large company has five desks for this. A&nbsp;shop has you.</h2>
+<div class="desk-grid"><div><p class="dk-h">In a large company</p><ul>{"".join(f"<li class=plate-n>{d}</li>" for d in DESKS)}</ul></div>
+<div><p class="dk-h">At <span data-n>your shop</span></p><div class="plate-n one"><b>You</b><span>{", ".join(d.lower() if i else d for i, d in enumerate(DESKS))}</span></div></div></div>
+<div class="split ab-text"><h3>Same work, fewer hands.</h3><div><p>Large companies stopped doing most of this by hand years ago. Software answers the first message, books the slot, sends the bill and adds up the day.</p><p>A clinic, a salon or a pickle shop has exactly the same jobs. They were just never offered the same help at a size and price that made sense. That is the gap Autevia works in, with a website at the front and automation at the back.</p><p><a href="/websites.html">See the websites</a> or <a href="/automation.html">see what can be automated</a>.</p></div></div>
+</div></section>
+<section class="notices"><div class="wrap"><h2>House rules</h2><p class="lead">Every good shop has a few painted on the wall. These are ours.</p>
+<ul>{"".join(f'<li class="{c}"><h3>{h}</h3><p>{t}</p></li>' for c, h, t in NOTICES)}</ul></div></section>
+"""
+page("about.html", "About Us | Autevia, by Ekansh Jain",
+     "Autevia is run by Ekansh Jain, who spent over a decade building automation for large enterprises and now builds it for small businesses in India.",
+     ORG + [{"@type": "AboutPage", "@id": URL + "about.html", "url": URL + "about.html", "name": "About Autevia", "about": {"@id": URL + "#organization"}, "mainEntity": {"@id": URL + "#founder"}}, crumbs("About Us", "about.html")], ABOUT, "p-about")
+
 page("404.html", "Page not found | Autevia", "This page does not exist on autevia.in.", ORG,
-     '<section class="sub-hero"><div class="wrap"><h1>This shop has moved.</h1><p class="lead">There is no page at this address. The <a href="/">main shop</a> is open.</p></div></section><div id="faq"></div>', "p-404", index=False)
+     '<section class="sub-hero"><div class="wrap"><h1>This shop has moved.</h1><p class="lead">There is no page at this address. The <a href="/">main shop</a> is open.</p></div></section>', "p-404", index=False)

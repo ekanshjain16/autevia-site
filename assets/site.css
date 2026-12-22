@@ -46,6 +46,9 @@ h3{font-size:clamp(27px,2.7vw,38px);font-weight:700;letter-spacing:-.015em;line-
 .dd div{position:absolute;top:calc(100% + 13px);left:-18px;min-width:230px;background:var(--paper);border:2px solid var(--ink);display:grid}
 .dd div a{padding:13px 18px;text-decoration:none}
 .dd div a+a{border-top:1px solid #D8D4C6}
+.bar [aria-current]{text-decoration:underline!important;text-decoration-color:var(--red)!important;text-decoration-thickness:3px!important;text-underline-offset:6px}
+.dd div .m-only:first-child+.m-only+a{border-top:0}
+.m-only{display:none!important}
 .dd div a:hover{background:var(--sun)}
 
 /* Name input */
@@ -182,7 +185,7 @@ figcaption b{color:var(--sun);font-weight:600}
 .rrow .rp{font-weight:700;color:var(--red);text-align:right;font-size:22px}
 .rnote{border-top:3px solid var(--shut);padding:22px max(0px,calc(100% - 44em)) 0 0;font-size:20px}
 .vcard{background:var(--paper);color:var(--ink);aspect-ratio:1.72;max-width:460px;padding:30px 34px;display:flex;flex-direction:column;line-height:1.35;box-shadow:10px 12px 0 -4px #FFC21A}
-.vc-l{line-height:0;margin-bottom:auto}.vc-n{font-size:34px;font-weight:750;letter-spacing:-.02em;line-height:1.1}
+.vc-l{line-height:0;margin-bottom:auto;padding-bottom:12px}.vc-n{font-size:34px;font-weight:750;letter-spacing:-.02em;line-height:1.1}
 .vc-c{margin-top:14px;padding-top:12px;border-top:2px solid var(--red)}
 .vc-c a{text-decoration:none;display:inline-block;padding:3px 0}.vc-c a:hover{text-decoration:underline}
 .steps{counter-reset:s;margin-top:34px;border-bottom:1px solid #4A4578}
@@ -259,6 +262,36 @@ figcaption b{color:var(--sun);font-weight:600}
 .sh-shop{background:#CC3A1C;color:#fff}.sh-shop .screen{box-shadow:none}
 .sh-clinic{background:#A9CBF2}.sh-salon{background:#F0A77C}.sh-coaching{background:#8CCDA6}
 
+/* About */
+.ab-hero{padding-bottom:0}
+.ab-hero .hero-top{align-items:end}
+.ab-hero .hero-top>div:first-child{padding-bottom:64px}
+.ab-hero .vcard{width:100%;box-shadow:0 0 0 1px #D8D4C6;transform:rotate(-3deg);margin-bottom:-12px}
+.ab-counter{height:74px;background:#7A4A22 linear-gradient(#94602F 0 12px,transparent 12px);border-top:3px solid var(--ink);position:relative}
+.desks{background:var(--wall2);padding:clamp(64px,8vw,116px) 0}
+.desks h2{max-width:14em}
+.desk-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 72px;margin:52px 0 clamp(56px,7vw,96px)}
+.desk-grid>div{display:flex;flex-direction:column}
+.dk-h{font-weight:650;margin-bottom:12px}
+.desk-grid ul{display:grid;gap:12px}
+.plate-n{position:relative;background:#17151F;color:#F3D99B;padding:15px 46px;font-size:24px;font-weight:600;line-height:1.25;text-align:center;border-radius:4px;box-shadow:inset 0 0 0 4px #17151F,inset 0 0 0 5.5px #B98F45}
+.plate-n::before,.plate-n::after{content:"";position:absolute;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:linear-gradient(45deg,#8A6A32 45%,#4A3614 45% 55%,#D9B66F 55%)}
+.plate-n::before{left:18px}.plate-n::after{right:18px}
+.plate-n.one{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:260px}
+.one b{font-size:clamp(96px,12vw,176px);line-height:.85;font-weight:800;font-stretch:112%;letter-spacing:-.04em;color:var(--sun)}
+.one span{font-size:20px;font-weight:450;text-wrap:balance}
+.ab-text p{font-size:21px;max-width:33em}.ab-text p+p{margin-top:16px}
+.notices{background:#FFE47A;padding:clamp(64px,8vw,116px) 0}
+.notices ul{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;margin-top:44px}
+.notices li{grid-column:span 7;padding:34px 38px 30px;border:5px solid;outline:2px solid;outline-offset:-15px}
+.notices li:nth-child(4n+2),.notices li:nth-child(4n+3){grid-column:span 5}
+.notices h3{font:400 clamp(34px,3.9vw,56px)/1.04 "Yatra One",serif;letter-spacing:0}
+.notices li p{margin-top:12px;font-size:20px;max-width:27em}
+.n-red{background:var(--red);border-color:var(--red-d)!important;outline-color:var(--sun)!important;color:#fff}.n-red h3{color:var(--sun)}
+.n-white{background:var(--paper);border-color:var(--shut)!important;outline-color:var(--shut)!important}.n-white h3{color:var(--red)}
+.n-blue{background:#1550DB;border-color:#0C2F86!important;outline-color:#fff!important;color:#fff}
+.n-green{background:#1F6B3A;border-color:#0F4222!important;outline-color:#FFD9A0!important;color:#fff}.n-green h3{color:#FFE9A8}
+
 @media (max-width:1080px){
 .things{grid-template-columns:minmax(0,1fr);gap:26px;padding-inline:24px}
 .view{aspect-ratio:1.62}.phone{width:min(380px,100%);justify-self:center}.phone .ph-in{height:430px}
@@ -271,7 +304,7 @@ figcaption b{color:var(--sun);font-weight:600}
 @media (max-width:760px){
 body{font-size:17px}
 .wrap{width:calc(100% - 36px)}
-.bar nav>a.wide:not(.plate){display:none}.bar nav{gap:16px}.bar .wrap{min-height:62px}.logo{font-size:22px}
+.bar nav>a.wide:not(.plate),.d-only{display:none}.m-only{display:inline!important}.dd div a.m-only{display:block!important}.dd div .m-only:first-child+.m-only+a{border-top:1px solid #D8D4C6}.bar nav{gap:16px}.bar .wrap{min-height:62px}.logo{font-size:22px}
 .bar .plate{min-height:44px;padding:0 15px;font-size:16px}
 .dd div{left:auto;right:-60px;top:calc(100% + 9px)}
 .hero-top,.split,.down,.sh-t,.jobs-grid{grid-template-columns:minmax(0,1fr)}
@@ -306,6 +339,9 @@ body{font-size:17px}
 .job{grid-template-columns:22px 1fr;gap:14px}.job label b{font-size:23px}
 .mins{grid-column:2;display:none}.job:has(:checked) .mins{display:flex}
 .sum{position:sticky;top:auto;bottom:10px;padding:14px 16px;gap:8px;z-index:3}.sum-n b{font-size:48px}.sum-h,.sum small,#sum-t{display:none}.job:has(:checked){box-shadow:-18px 0 0 #FFF6CF,18px 0 0 #FFF6CF}.spike{width:300px;padding-top:36px}.spike p{font-size:17px;padding:10px 16px}
+.desk-grid{grid-template-columns:minmax(0,1fr);margin-top:34px}.plate-n{font-size:20px;padding:12px 40px}.plate-n.one{min-height:220px}
+.ab-hero .hero-top>div:first-child{padding-bottom:0}.ab-hero .vcard{width:92%;justify-self:center}
+.notices ul{gap:16px}.notices ul li{grid-column:1/-1!important;padding:30px 28px 26px}
 .pair{padding:0;display:grid;justify-items:center;gap:22px}
 .pair .lg{display:none}.pair .sm{position:static;width:min(290px,84%)}
 .incl div{grid-template-columns:1fr}
