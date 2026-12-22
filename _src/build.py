@@ -70,7 +70,7 @@ def page(path, title, desc, graph, body, cls="", index=True):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-{robots}{canon}<meta name="theme-color" content="#FFFFFF">
+{robots}{canon}<meta name="theme-color" content="#1A1640">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/assets/logo.png">
 <meta property="og:type" content="website">
