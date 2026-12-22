@@ -71,8 +71,11 @@ def page(path, title, desc, graph, body, cls="", index=True):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 {robots}{canon}<meta name="theme-color" content="#1A1640">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="apple-touch-icon" href="/assets/logo.png">
+<link rel="icon" href="{ver('favicon.ico')}" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="{ver('assets/icon-96.png')}" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="{ver('favicon.svg')}">
+<link rel="apple-touch-icon" href="{ver('assets/apple-touch-icon.png')}">
+<link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Autevia">
 <meta property="og:title" content="{title}">
@@ -110,7 +113,7 @@ def page(path, title, desc, graph, body, cls="", index=True):
 <p>Websites and automation for small businesses in India.</p>
 <ul><li><a href="/automation.html">Business automation</a></li><li><a href="/websites.html">Websites</a></li><li><a href="{home}#packages">Packages</a></li><li><a href="/about.html">About Us</a></li><li><a href="{faq_at}#faq">FAQ</a></li></ul>
 <ul><li><a href="{WA}">WhatsApp +91 96547 85767</a></li><li><a href="mailto:hello@autevia.in">hello@autevia.in</a></li><li><a href="https://instagram.com/autevia_automation">Instagram</a></li></ul>
-<small>&copy; 2026 Autevia</small>
+<small>&copy; 2026 Autevia. <a href="/privacy.html">Privacy</a></small>
 </div></footer>
 <script src="{ver('assets/site.js')}" defer></script>
 </body>
@@ -337,6 +340,15 @@ ABOUT = f"""
 page("about.html", "About Us | Autevia, by Ekansh Jain",
      "Autevia is run by Ekansh Jain, who spent over a decade building automation for large enterprises and now builds it for small businesses in India.",
      ORG + [{"@type": "AboutPage", "@id": URL + "about.html", "url": URL + "about.html", "name": "About Autevia", "about": {"@id": URL + "#organization"}, "mainEntity": {"@id": URL + "#founder"}}, crumbs("About Us", "about.html")], ABOUT, "p-about")
+
+# --------------------------------------------------------------- privacy
+PRIVACY = """
+<section class="hero sub"><div class="wrap hero-t"><h1>Privacy</h1><p class="lead">This website does not track you. Here is exactly what happens with your information. Last updated 22 December 2026.</p></div></section>
+<section class="why"><div class="wrap split"><h2>On this website</h2><div class="prose"><p>There are no cookies, no advertising and no analytics on autevia.in.</p><p>If you type a business name into the demo, it is saved only in your own browser, so it is still there on the next page. It is not sent to us. Clearing your browser data removes it.</p><p>The contact form does not send anything by itself. It opens WhatsApp with your message filled in, and nothing reaches us until you press send there.</p><p>The site is hosted on GitHub Pages. Like any web host, GitHub may record technical details such as your IP address to run and protect its service.</p></div></div></section>
+<section class="why"><div class="wrap split"><h2>When you contact us</h2><div class="prose"><p>If you message us on WhatsApp or email us, we receive your number or address and whatever you write. We use it to reply to you and to prepare your quote.</p><p>WhatsApp and your email provider handle those messages under their own privacy policies.</p><p>To see, correct or delete what we hold about you, write to <a href="mailto:hello@autevia.in">hello@autevia.in</a>.</p></div></div></section>
+"""
+page("privacy.html", "Privacy | Autevia", "How autevia.in handles your information: no cookies, no tracking, and nothing sent to us until you choose to message us.",
+     ORG + [crumbs("Privacy", "privacy.html")], PRIVACY, "p-privacy")
 
 page("404.html", "Page not found | Autevia", "This page does not exist on autevia.in.", ORG,
      '<section class="hero sub"><div class="wrap hero-t"><h1>Page not found</h1><p class="lead">There is no page at this address. Go to the <a href="/">homepage</a>.</p></div></section>', "p-404", index=False)
