@@ -200,7 +200,8 @@ main>section.contact{background:var(--tint)}
 .ab .lead{margin-top:20px}
 .me{background:#DCE3EA;border-radius:14px;overflow:hidden}
 .me img{display:block;width:100%;height:auto}
-.me figcaption{margin:0;background:#fff;padding:13px 20px;color:var(--mute)}
+.me figcaption{margin:0;background:#fff;padding:8px 20px;color:var(--mute);display:flex;justify-content:space-between;align-items:center}
+.me figcaption b{color:var(--ink)}.me figcaption a{color:var(--acc);font-weight:600;min-height:34px;display:inline-flex;align-items:center}
 .prose p+p{margin-top:18px}.prose{font-size:20px;max-width:34em}
 .incl div{border-top:1px solid var(--line);padding:20px 0;display:grid;grid-template-columns:1fr 1.35fr;gap:4px 32px}
 .incl div:last-child{border-bottom:1px solid var(--line)}

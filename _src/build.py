@@ -9,6 +9,7 @@ from sites import SITES, inert
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WA = "https://wa.me/919654785767"
 TEL = "tel:+919654785767"
+LINKEDIN = "https://www.linkedin.com/in/ekanshjain12/"
 URL = "https://autevia.in/"
 
 
@@ -24,7 +25,7 @@ ORG = [
      "description": "Autevia automates repeated work such as enquiry replies, bookings, invoices, data entry, approvals and reports, and builds websites for small businesses in India.",
      "areaServed": {"@type": "Country", "name": "India"}, "founder": {"@id": URL + "#founder"},
      "sameAs": ["https://www.instagram.com/autevia_automation"]},
-    {"@type": "Person", "@id": URL + "#founder", "name": "Ekansh Jain", "jobTitle": "Founder", "image": URL + "assets/ekansh-small.webp", "url": URL + "about.html", "worksFor": {"@id": URL + "#organization"}},
+    {"@type": "Person", "@id": URL + "#founder", "name": "Ekansh Jain", "jobTitle": "Founder", "sameAs": [LINKEDIN], "image": URL + "assets/ekansh-small.webp", "url": URL + "about.html", "worksFor": {"@id": URL + "#organization"}},
     {"@type": "WebSite", "@id": URL + "#website", "url": URL, "name": "Autevia", "inLanguage": "en", "publisher": {"@id": URL + "#organization"}},
 ]
 
@@ -113,7 +114,7 @@ def page(path, title, desc, graph, body, cls="", index=True):
 <a class="logo" href="/" aria-label="Autevia home">{LOGO}<span>Autevia</span></a>
 <p>Websites and automation for small businesses in India.</p>
 <ul><li><a href="/automation.html">Business automation</a></li><li><a href="/websites.html">Websites</a></li><li><a href="{home}#packages">Packages</a></li><li><a href="/about.html">About Us</a></li><li><a href="{faq_at}#faq">FAQ</a></li></ul>
-<ul><li><a href="{TEL}">Call +91 96547 85767</a></li><li><a href="{WA}">WhatsApp</a></li><li><a href="mailto:hello@autevia.in">hello@autevia.in</a></li><li><a href="https://instagram.com/autevia_automation">Instagram</a></li></ul>
+<ul><li><a href="{TEL}">Call +91 96547 85767</a></li><li><a href="{WA}">WhatsApp</a></li><li><a href="mailto:hello@autevia.in">hello@autevia.in</a></li><li><a href="https://instagram.com/autevia_automation">Instagram</a></li><li><a href="{LINKEDIN}" rel="me">LinkedIn</a></li></ul>
 <small>&copy; 2026 Autevia. <a href="/privacy.html">Privacy</a></small>
 </div></footer>
 <script src="{ver('assets/site.js')}" defer></script>
@@ -336,7 +337,7 @@ RULES = [
 ABOUT = f"""
 <section class="hero sub ab"><div class="wrap ab-g"><div><h1>Large-company automation, sized for a small business</h1>
 <p class="lead">I&rsquo;m Ekansh Jain. I spent over a decade building automation for large enterprises. I started Autevia to do the same careful work for small businesses in India.</p><p class="cta"><a class="btn" href="#contact">Message me</a><a class="btn line" href="{TEL}">Call me</a></p></div>
-<figure class="me"><img src="{ver('assets/ekansh.webp')}" width="480" height="560" alt="Ekansh Jain, founder of Autevia"><figcaption><b>Ekansh Jain</b> Founder</figcaption></figure></div></section>
+<figure class="me"><img src="{ver('assets/ekansh.webp')}" width="480" height="560" alt="Ekansh Jain, founder of Autevia"><figcaption><span><b>Ekansh Jain</b> Founder</span><a href="{LINKEDIN}" rel="me">LinkedIn</a></figcaption></figure></div></section>
 <section class="why"><div class="wrap split"><h2>Why Autevia exists</h2><div class="prose"><p>In a large company, software answers the first message, books the slot, sends the bill and adds up the day. People stopped doing most of that by hand years ago.</p><p>A clinic, a salon or a shop has exactly the same jobs, and usually one person doing all of them: reception, appointments, accounts, follow-up and reports.</p><p>That is the gap Autevia works in. A website at the front, automation at the back, built with the same discipline and priced for the size of the business.</p><p><a href="/websites.html">See the websites</a> or <a href="/automation.html">see what can be automated</a>.</p></div></div></section>
 <section class="rules"><div class="wrap split"><h2>How I work with you</h2><dl class="incl">{"".join(f"<div><dt>{h}</dt><dd>{t}</dd></div>" for h, t in RULES)}</dl></div></section>
 """
