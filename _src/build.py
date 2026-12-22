@@ -23,7 +23,7 @@ ORG = [
      "description": "Autevia automates repeated work such as enquiry replies, bookings, invoices, data entry, approvals and reports, and builds websites for small businesses in India.",
      "areaServed": {"@type": "Country", "name": "India"}, "founder": {"@id": URL + "#founder"},
      "sameAs": ["https://www.instagram.com/autevia_automation"]},
-    {"@type": "Person", "@id": URL + "#founder", "name": "Ekansh Jain", "jobTitle": "Founder", "url": URL + "about.html", "worksFor": {"@id": URL + "#organization"}},
+    {"@type": "Person", "@id": URL + "#founder", "name": "Ekansh Jain", "jobTitle": "Founder", "image": URL + "assets/ekansh-small.webp", "url": URL + "about.html", "worksFor": {"@id": URL + "#organization"}},
     {"@type": "WebSite", "@id": URL + "#website", "url": URL, "name": "Autevia", "inLanguage": "en", "publisher": {"@id": URL + "#organization"}},
 ]
 
@@ -243,7 +243,7 @@ HOME = f"""
 <section class="who" id="about"><div class="wrap split">
 <div><h2>You work with the person who builds it</h2>
 <p class="lead">I spent over a decade building automation for large enterprises. Autevia brings that same discipline to small businesses, at a size and price that fits them.</p>
-<p class="by"><b>Ekansh Jain</b>, founder. <a href="/about.html">More about Autevia</a></p></div>
+<p class="by"><img src="{ver('assets/ekansh-small.webp')}" width="72" height="72" loading="lazy" alt=""><span><b>Ekansh Jain</b>, founder<br><a href="/about.html">More about Autevia</a></span></p></div>
 <ol class="steps"><li><b>Talk</b>A short call or WhatsApp chat about your business.</li><li><b>Written quote</b>Scope, delivery date and a fixed price.</li><li><b>First version</b>You see it working, and we refine it with you.</li><li><b>Launch and support</b>We stay on hand for updates, fixes and new ideas.</li></ol>
 </div></section>
 {faq(FAQ_HOME, "Common questions")}
@@ -332,8 +332,9 @@ RULES = [
     ("You stay in control", "I show you how to make simple changes yourself, so you are not waiting on me."),
 ]
 ABOUT = f"""
-<section class="hero sub"><div class="wrap hero-t"><h1>Large-company automation, sized for a small business</h1>
-<div><p class="lead">I&rsquo;m Ekansh Jain. I spent over a decade building automation for large enterprises. I started Autevia to do the same careful work for small businesses in India.</p><p class="cta"><a class="btn" href="#contact">Talk to me</a></p></div></div></section>
+<section class="hero sub ab"><div class="wrap ab-g"><div><h1>Large-company automation, sized for a small business</h1>
+<p class="lead">I&rsquo;m Ekansh Jain. I spent over a decade building automation for large enterprises. I started Autevia to do the same careful work for small businesses in India.</p><p class="cta"><a class="btn" href="#contact">Talk to me</a></p></div>
+<figure class="me"><img src="{ver('assets/ekansh.webp')}" width="390" height="424" alt="Ekansh Jain, founder of Autevia"><figcaption><b>Ekansh Jain</b> Founder</figcaption></figure></div></section>
 <section class="why"><div class="wrap split"><h2>Why Autevia exists</h2><div class="prose"><p>In a large company, software answers the first message, books the slot, sends the bill and adds up the day. People stopped doing most of that by hand years ago.</p><p>A clinic, a salon or a shop has exactly the same jobs, and usually one person doing all of them: reception, appointments, accounts, follow-up and reports.</p><p>That is the gap Autevia works in. A website at the front, automation at the back, built with the same discipline and priced for the size of the business.</p><p><a href="/websites.html">See the websites</a> or <a href="/automation.html">see what can be automated</a>.</p></div></div></section>
 <section class="rules"><div class="wrap split"><h2>How I work with you</h2><dl class="incl">{"".join(f"<div><dt>{h}</dt><dd>{t}</dd></div>" for h, t in RULES)}</dl></div></section>
 """
