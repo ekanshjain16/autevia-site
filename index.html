@@ -164,6 +164,11 @@ a{color:#1E1B4B}a:hover{color:#3B3690}
 summary{list-style:none;cursor:pointer}
 summary::-webkit-details-marker{display:none}
 details[open] .faq-plus{transform:rotate(45deg)}
+.av-nav-dd{position:relative}
+.av-nav-dd .av-nav-menu{display:none;position:absolute;top:100%;left:0;margin-top:8px;background:#FFFFFF;border:1px solid #E4E4EC;border-radius:14px;padding:8px;flex-direction:column;min-width:210px;box-shadow:0 12px 28px rgba(10,8,40,0.14);z-index:30}
+.av-nav-dd[open] .av-nav-menu{display:flex}
+.av-nav-menu a{padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500;text-decoration:none;color:#1E1B4B}
+.av-nav-menu a:hover{background:#F4F4F8}
 .av-check{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border:1px solid #DCDCE6;border-radius:12px;font-size:15px;font-weight:500;cursor:pointer;background:#FFFFFF}
 .av-check input{width:18px;height:18px;accent-color:#1E1B4B;margin:0}
 .av-check:has(input:checked){border-color:#1E1B4B;background:#EEEEF6}
@@ -181,9 +186,14 @@ details[open] .faq-plus{transform:rotate(45deg)}
 <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;letter-spacing:-0.02em">autevia</span>
 </a>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;font-size:15px;font-weight:500">
-<a href="#services" style="color:#1E1B4B;text-decoration:none;display:inline-flex;align-items:center;min-height:44px">Services</a>
-<a href="/automation.html" style="color:#1E1B4B;text-decoration:none;display:inline-flex;align-items:center;min-height:44px">Automation</a>
-<a href="/websites.html" style="color:#1E1B4B;text-decoration:none;display:inline-flex;align-items:center;min-height:44px">Websites</a>
+<details class="av-nav-dd">
+<summary style="display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#1E1B4B">Services <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1E1B4B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="av-nav-menu">
+<a href="#services">Overview</a>
+<a href="/automation.html">Business automation</a>
+<a href="/websites.html">Websites</a>
+</div>
+</details>
 <a href="#examples" style="color:#1E1B4B;text-decoration:none;display:inline-flex;align-items:center;min-height:44px">Examples</a>
 <a href="#packages" style="color:#1E1B4B;text-decoration:none;display:inline-flex;align-items:center;min-height:44px">Packages</a>
 <a href="#faq" style="color:#1E1B4B;text-decoration:none;display:inline-flex;align-items:center;min-height:44px">FAQ</a>
@@ -654,6 +664,9 @@ var m='Hi Autevia'+(n?', I am '+n:'')+'.';
 if(b)m+=' I run '+b+'.';
 m+=s.length?' I am interested in: '+s.join(', ')+'.':' I would like a quote.';
 window.open('https://wa.me/919654785767?text='+encodeURIComponent(m),'_blank','noopener');
+});
+document.addEventListener('click',function(e){
+document.querySelectorAll('.av-nav-dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')});
 });
 </script>
 </body>
