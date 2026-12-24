@@ -103,7 +103,7 @@ def page(path, title, desc, graph, body, cls="", index=True):
 <a class="wide"{cur('index.html')} href="/">Home</a>
 <a class="wide"{cur('about.html')} href="/about.html">About Us</a>
 <details class="dd"><summary><span class="d-only">Services</span><span class="m-only">Menu</span></summary><div>
-<a class="m-only"{cur('index.html')} href="/">Home</a><a class="m-only"{cur('about.html')} href="/about.html">About Us</a><a{cur('automation.html')} href="/automation.html">Business automation</a><a{cur('websites.html')} href="/websites.html">Websites</a><a href="{home}#packages">Packages</a></div></details>
+<a class="m-only"{cur('index.html')} href="/">Home</a><a class="m-only"{cur('about.html')} href="/about.html">About Us</a><a{cur('automation.html')} href="/automation.html">Business automation</a><a{cur('websites.html')} href="/websites.html">Websites</a><a href="{home}#ai">AI</a><a href="{home}#packages">Packages</a></div></details>
 <a class="btn" href="#contact">Contact Us</a>
 </nav></div></header>
 <main id="main">
@@ -113,7 +113,7 @@ def page(path, title, desc, graph, body, cls="", index=True):
 <footer class="foot"><div class="wrap">
 <a class="logo" href="/" aria-label="Autevia home">{LOGO}<span>Autevia</span></a>
 <p>Websites, AI and automation for small businesses in India.</p>
-<ul><li><a href="/automation.html">Business automation</a></li><li><a href="/websites.html">Websites</a></li><li><a href="{home}#packages">Packages</a></li><li><a href="/about.html">About Us</a></li><li><a href="{faq_at}#faq">FAQ</a></li></ul>
+<ul><li><a href="/automation.html">Business automation</a></li><li><a href="/websites.html">Websites</a></li><li><a href="{home}#ai">AI</a></li><li><a href="{home}#packages">Packages</a></li><li><a href="/about.html">About Us</a></li><li><a href="{faq_at}#faq">FAQ</a></li></ul>
 <ul><li><a href="{TEL}">Call +91 96547 85767</a></li><li><a href="{WA}">WhatsApp</a></li><li><a href="mailto:hello@autevia.in">hello@autevia.in</a></li><li><a href="https://instagram.com/autevia_automation">Instagram</a></li><li><a href="{LINKEDIN}" rel="me">LinkedIn</a></li></ul>
 <small>&copy; 2026 Autevia. <a href="/privacy.html">Privacy</a></small>
 </div></footer>
@@ -248,7 +248,7 @@ HOME = f"""
 <ul><li>Designed for your business, phone first</li><li>Domain, hosting and business email set up</li><li>Google search and Maps basics</li><li>WhatsApp, call and enquiry buttons</li></ul><a class="tlink" href="/websites.html">See website samples</a></div>
 <div><h3>Automation</h3><p>Any task you repeat by hand, done for you in the background, in the tools you already use.</p>
 <ul><li>Replies on WhatsApp and email</li><li>Bookings, reminders and follow-ups</li><li>Invoices, payment reminders and reports</li><li>Data entry, approvals and connecting your tools</li></ul><a class="tlink" href="/automation.html">See what can be automated</a></div>
-<div><h3>AI</h3><p>AI built into your website or your daily work, planned around your business. For example:</p>
+<div id="ai"><h3>AI</h3><p>AI built into your website or your daily work, planned around your business. For example:</p>
 <ul><li>Answering customer questions from your price list</li><li>Reading bills and forms</li><li>Drafting email replies</li><li>Summing up long documents</li></ul><a class="tlink" href="#contact">Talk to us about AI</a></div>
 </div></div></section>
 
