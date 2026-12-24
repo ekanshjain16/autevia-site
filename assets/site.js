@@ -12,23 +12,33 @@
   var T = {
     clinic: {
       hint: 'Choose a time slot to try it', hi: 'Good morning. Yes, 10 to 2 and 4 to 8. Would you like to book a visit?',
-      d: { a1: 'Yes, 11:00 AM and 4:30 PM are free tomorrow. Reply 1 or 2 to book.', s1: 'Tomorrow, 4:30 PM. Cleaning, 30 minutes. Reminder set for 9:00 AM.', l1: 'Priya, tooth pain, first visit. From Instagram.', b1: 'Consultation ₹300, cleaning ₹900. Total ₹1,200. Paid by UPI.', f1: 'Hello, would you like the doctor to call and explain the options for braces?', r1: 'Thank you for coming in today. If the visit went well, a short Google review helps other patients find us.', n1: '18 patients seen. 7 new bookings. 3 check-up reminders sent.' }
+      d: { a1: 'Yes, 11:00 AM and 4:30 PM are free tomorrow. Reply 1 or 2 to book.', s1: 'Tomorrow, 4:30 PM. Cleaning, 30 minutes. Reminder set for 9:00 AM.', l1: 'Priya, tooth pain, first visit. From Instagram.', b1: 'Consultation ₹300, cleaning ₹900. Total ₹1,200. Paid by UPI.', e1: 'Filed under Insurance. Hello, the treatment summary you asked for is attached.', p1: 'City Dental Supply, bill 1042. ₹7,800, due 15 January. Clinic supplies.', n1: '18 patients seen. 7 new bookings. 3 check-up reminders sent.' },
+      b: { from: 'City Dental Supply', i1: 'Gloves, 10 boxes', a1: '₹3,200', i2: 'Composite kit', a2: '₹4,600', total: '₹7,800', cat: 'Clinic supplies' },
+      o: { who: 'Neha, front desk', what: 'Leave, 2 days', why: 'Friday and Saturday. Ravi will cover.' }
     },
     salon: {
       hint: 'Choose a service to try it', hi: 'Good morning. Yes, open till 9 PM. Shall I send the price list?',
-      d: { a1: 'Hair spa ₹900 ka hai, ek ghanta lagta hai. Aaj 3:00 aur 6:30 baje free hai. Reply 1 or 2.', s1: 'Saturday, 11:00 AM. Hair spa, 60 minutes. Reminder set for Friday.', l1: 'Priya, bridal trial, February. From Instagram.', b1: 'Hair spa ₹900, haircut ₹450. Total ₹1,350. Paid by UPI.', f1: 'Hello, March dates are filling up. Shall we hold one for your bridal trial?', r1: 'Hope you love the new colour. If you do, a short Google review means a lot to the team.', n1: '21 clients today. 6 bookings for Saturday. 4 regulars due for a visit, messaged.' }
+      d: { a1: 'Hair spa ₹900 ka hai, ek ghanta lagta hai. Aaj 3:00 aur 6:30 baje free hai. Reply 1 or 2.', s1: 'Saturday, 11:00 AM. Hair spa, 60 minutes. Reminder set for Friday.', l1: 'Priya, bridal trial, February. From Instagram.', b1: 'Hair spa ₹900, haircut ₹450. Total ₹1,350. Paid by UPI.', e1: 'Filed under Weddings. Hello, yes, we do bridal parties of six. Here are our packages and prices.', p1: 'Glow Salon Supply, bill 1042. ₹7,000, due 15 January. Salon products.', n1: '21 clients today. 6 bookings for Saturday. 4 regulars due for a visit, messaged.' },
+      b: { from: 'Glow Salon Supply', i1: 'Hair colour, 24 tubes', a1: '₹5,760', i2: 'Developer, 4 litres', a2: '₹1,240', total: '₹7,000', cat: 'Salon products' },
+      o: { who: 'Neha, stylist', what: 'Discount, 15%', why: 'Bridal package, ₹18,000. Regular client.' }
     },
     coaching: {
       hint: 'Choose a class to try it', hi: 'Good morning. Yes, the office is open till 8 PM. Which class are you asking about?',
-      d: { a1: 'The next Class 11 batch starts Tuesday, 6:30 AM. The first class is free. Shall I keep a seat?', s1: 'Tuesday, 6:30 AM. Trial seat, Class 11 Physics. Reminder set for Monday evening.', l1: 'Priya, Class 11 Physics, for her son. From Instagram.', b1: 'Physics, December ₹2,500, study material ₹400. Total ₹2,900. Paid by UPI.', f1: 'Hello, would you like to bring both children to a free class this week?', r1: 'Congratulations on the test result. If the classes helped, a short Google review helps other parents decide.', n1: '46 students present. 5 trial seats booked. 3 fee reminders sent.' }
+      d: { a1: 'The next Class 11 batch starts Tuesday, 6:30 AM. The first class is free. Shall I keep a seat?', s1: 'Tuesday, 6:30 AM. Trial seat, Class 11 Physics. Reminder set for Monday evening.', l1: 'Priya, Class 11 Physics, for her son. From Instagram.', b1: 'Physics, December ₹2,500, study material ₹400. Total ₹2,900. Paid by UPI.', e1: 'Filed under Admissions. Hello, here are the Class 11 timings and fees you asked about.', p1: 'Scholar Print House, bill 1042. ₹8,200, due 15 January. Printing.', n1: '46 students present. 5 trial seats booked. 3 fee reminders sent.' },
+      b: { from: 'Scholar Print House', i1: 'Study notes, 60 sets', a1: '₹7,200', i2: 'Test papers, 200', a2: '₹1,000', total: '₹8,200', cat: 'Printing' },
+      o: { who: 'Neha, office', what: 'Fee extension, 10 days', why: 'Class 11 Physics, ₹2,500 due.' }
     },
     shop: {
       hint: 'Choose a fabric to try it', hi: 'Good morning. Yes, open till 9 PM. What are you looking for?',
-      d: { a1: 'Yes, we deliver to Pune. Here is the current catalogue with prices per metre.', s1: 'Indigo stripe, 6 metres. Packed today, courier pickup at 4:00 PM.', l1: 'Priya, gold border, 12 metres. From Instagram.', b1: 'Indigo stripe, 6 m ₹2,880, delivery ₹120. Total ₹3,000. Paid by UPI.', f1: 'Hello, shall we keep the gold border aside for you this week?', r1: 'Hope the fabric reached you safely. If you liked it, a short Google review helps us a lot.', n1: '14 orders. 9 new enquiries, all answered. 2 payment reminders sent.' }
+      d: { a1: 'Yes, we deliver to Pune. Here is the current catalogue with prices per metre.', s1: 'Indigo stripe, 6 metres. Packed today, courier pickup at 4:00 PM.', l1: 'Priya, gold border, 12 metres. From Instagram.', b1: 'Indigo stripe, 6 m ₹2,880, delivery ₹120. Total ₹3,000. Paid by UPI.', e1: 'Filed under Bulk orders. Hello, yes, we can supply 100 metres. Here are the prices.', p1: 'Riverside Weavers, bill 1042. ₹21,300, due 15 January. Stock.', n1: '14 orders. 9 new enquiries, all answered. 2 payment reminders sent.' },
+      b: { from: 'Riverside Weavers', i1: 'Indigo stripe, 40 metres', a1: '₹12,800', i2: 'Madder check, 25 metres', a2: '₹8,500', total: '₹21,300', cat: 'Stock' },
+      o: { who: 'Neha, sales', what: 'Discount, 10%', why: '60 metres of indigo stripe. Bulk order.' }
     },
     other: {
       hint: 'Choose an option to try it', hi: 'Good morning. Yes, we are open. How can we help?',
-      d: { a1: 'Thank you for asking about {k}. Please share your area and what you need, and the estimate comes here today.', s1: 'Tomorrow, 4:30 PM. First meeting. Reminder set for the morning.', l1: 'Priya, asked about {k}. From Instagram.', b1: 'Advance for {k}. Payment link included. Paid by UPI.', f1: 'Hello, did you get a chance to look at the estimate? Happy to answer any questions.', r1: 'Thank you for choosing us. If you were happy with the work, a short Google review helps us a lot.', n1: '11 enquiries, all answered. 4 meetings booked. 2 payment reminders sent.' }
+      d: { a1: 'Thank you for asking about {k}. Please share your area and what you need, and the estimate comes here today.', s1: 'Tomorrow, 4:30 PM. First meeting. Reminder set for the morning.', l1: 'Priya, asked about {k}. From Instagram.', b1: 'Advance for {k}. Payment link included. Paid by UPI.', e1: 'Filed under New enquiries. Hello, thank you for asking about {k}. Could you share your location?', p1: 'Metro Office Supply, bill 1042. ₹6,200, due 15 January. Office supplies.', n1: '11 enquiries, all answered. 4 meetings booked. 2 payment reminders sent.' },
+      b: { from: 'Metro Office Supply', i1: 'Printer paper, 10 packs', a1: '₹2,800', i2: 'Ink, 2 cartridges', a2: '₹3,400', total: '₹6,200', cat: 'Office supplies' },
+      o: { who: 'Neha, accounts', what: 'Payment, ₹8,500', why: 'Supplier bill, due on Friday.' }
     }
   };
 
@@ -52,17 +62,22 @@
     $$('.site').forEach(function (s) { s.hidden = s.dataset.site !== type; });
     $$('[data-d]').forEach(function (e) { e.textContent = fill(t.d[e.dataset.d]); });
     $$('.kind').forEach(function (e) { e.hidden = type !== 'other'; });
+    $$('[data-b]').forEach(function (e) { e.textContent = t.b[e.dataset.b]; });
+    $$('[data-o]').forEach(function (e) { e.textContent = t.o[e.dataset.o]; });
     paintKind();
     if (!chat) return;
+    resetBill(); resetOk();
+    if (!first && show !== 'wa') { stop(); play(); }
     $('#hint').textContent = t.hint;
     if (first && type === 'clinic') return;
-    stop(); chat.textContent = '';
+    if (show === 'wa') stop();
+    chat.textContent = '';
     add('in', 'Hello, are you open today?', '9:00'); add('out', fill(t.hi), '9:00');
     $$('#rec .added').forEach(function (e) { e.remove(); }); count = 2; $('#rec-n').textContent = count;
   }
 
   /* ---- website to WhatsApp to records ---- */
-  var chat = $('#chat'), flow = $('.flow'), timers = [], touched = false, mins = 541, count = 2;
+  var chat = $('#chat'), flow = $('.flow[data-show=wa]'), timers = [], touched = false, mins = 541, count = 2;
   function stop() { timers.forEach(clearTimeout); timers = []; $$('.typing').forEach(function (e) { e.remove(); }); }
   function later(f, ms) { timers.push(setTimeout(f, calm ? 0 : ms)); }
   function clock(m) { var h = Math.floor(m / 60) % 12 || 12; return h + ':' + ('0' + m % 60).slice(-2); }
@@ -90,6 +105,45 @@
     later(function () { record(btn.dataset.rec, at); }, 2300);
   }
 
+  /* ---- the bill and approval examples ---- */
+  var show = 'wa';
+  function row(list, a, b, c) {
+    var li = document.createElement('li'); li.className = 'new added'; li.innerHTML = '<span></span><div><b></b><i></i></div>';
+    $('span', li).textContent = a; $('b', li).textContent = b; $('i', li).textContent = c; $(list).prepend(li);
+  }
+  function clear(list) { $$(list + ' .added').forEach(function (e) { e.remove(); }); }
+  function resetBill() { clear('#bill-r'); $$('#got div').forEach(function (e) { e.classList.remove('in'); }); $('#bill-s').textContent = 'Waiting for a bill'; }
+  function resetOk() { clear('#ok-r'); $('#ok-c').hidden = true; $('#ok-s').textContent = 'No requests waiting'; $('#ok-h').textContent = 'on your phone'; }
+  function readBill() {
+    var b = T[type].b; stop(); resetBill();
+    $('#bill-s').textContent = 'Reading the bill';
+    $$('#got div').forEach(function (e, i) { later(function () { e.classList.add('in'); }, 500 + i * 350); });
+    later(function () { $('#bill-s').textContent = 'Read, ready to check'; row('#bill-r', '1042', b.from, b.total + ', due 15 January'); }, 2500);
+  }
+  function sendOk() {
+    stop(); resetOk();
+    later(function () { $('#ok-s').textContent = '1 request waiting'; $('#ok-h').textContent = 'approve or decline'; $('#ok-c').hidden = false; }, 500);
+  }
+  function toPhone(k) { if (innerWidth <= 760) $('[data-show=' + k + '] .f-phone').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); }
+  function play() { later(show === 'bill' ? readBill : sendOk, 700); }
+  if (chat) {
+    $$('[name=show]').forEach(function (r) {
+      if (r.value === 'wa') r.checked = true;
+      r.addEventListener('change', function () {
+        show = r.value; touched = true; stop();
+        $$('[data-show]').forEach(function (f) { f.hidden = f.dataset.show !== show; });
+        resetBill(); resetOk(); if (show !== 'wa') play();
+      });
+    });
+    $('#bill-go').addEventListener('click', function () { readBill(); toPhone('bill'); });
+    $('#ok-go').addEventListener('click', function () { sendOk(); toPhone('ok'); });
+    $('#ok-c').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-v]'); if (!b) return;
+      $('#ok-c').hidden = true; $('#ok-s').textContent = b.dataset.v + '. Neha has been told'; $('#ok-h').textContent = 'on your phone';
+      clear('#ok-r'); row('#ok-r', 'Now', T[type].o.what, b.dataset.v + ' by you');
+    });
+  }
+
   inputs.forEach(function (i) {
     i.value = name;
     i.addEventListener('input', function () { name = i.value; store.set('av-name', name); paintName(); });
@@ -108,7 +162,7 @@
     $('#view').addEventListener('click', function (e) {
       var b = e.target.closest('[data-ask]'); if (!b) return;
       touched = true; ask(b);
-      if (innerWidth <= 760) $('.f-phone').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+      toPhone('wa');
     });
     /* play once by itself when the demo is in view, so the idea is clear without a tap */
     if (!calm && 'IntersectionObserver' in window) {
@@ -144,7 +198,8 @@
       e.preventDefault();
       var s = $$('input[name=svc]:checked').map(function (i) { return i.value; }), n = $('#q-name').value.trim(), b = $('#q-biz').value.trim();
       var m = 'Hi Autevia' + (n ? ', I am ' + n : '') + '.' + (b ? ' My business: ' + b + '.' : '') + (s.length ? ' I need ' + s.join(' and ') + '.' : ' I would like a quote.');
-      window.open(WA + encodeURIComponent(m), '_blank', 'noopener');
+      if (e.submitter && e.submitter.value === 'mail') location.href = 'mailto:hello@autevia.in?subject=' + encodeURIComponent('Quote request' + (b ? ', ' + b : '')) + '&body=' + encodeURIComponent(m);
+      else window.open(WA + encodeURIComponent(m), '_blank', 'noopener');
     });
   }
 
