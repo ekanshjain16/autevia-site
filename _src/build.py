@@ -248,8 +248,8 @@ HOME = f"""
 <ul><li>Designed for your business, phone first</li><li>Domain, hosting and business email set up</li><li>Google search and Maps basics</li><li>WhatsApp, call and enquiry buttons</li></ul><a class="tlink" href="/websites.html">See website samples</a></div>
 <div><h3>Automation</h3><p>Any task you repeat by hand, done for you in the background, in the tools you already use.</p>
 <ul><li>Replies on WhatsApp and email</li><li>Bookings, reminders and follow-ups</li><li>Invoices, payment reminders and reports</li><li>Data entry, approvals and connecting your tools</li></ul><a class="tlink" href="/automation.html">See what can be automated</a></div>
-<div><h3>AI</h3><p>AI built into your website or your daily work, where it makes a real difference.</p>
-<p>What it does depends on your business, so we plan it with you after a short call.</p><a class="tlink" href="#contact">Talk to us about AI</a></div>
+<div><h3>AI</h3><p>AI built into your website or your daily work, planned around your business. For example:</p>
+<ul><li>Answering customer questions from your price list</li><li>Reading bills and forms</li><li>Drafting email replies</li><li>Summing up long documents</li></ul><a class="tlink" href="#contact">Talk to us about AI</a></div>
 </div></div></section>
 
 <section class="day" id="examples"><div class="wrap">
