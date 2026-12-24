@@ -22,7 +22,7 @@ LOGO = '<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect
 ORG = [
     {"@type": "Organization", "@id": URL + "#organization", "name": "Autevia", "url": URL,
      "logo": URL + "assets/logo.png", "image": URL + "assets/share.png", "email": "hello@autevia.in", "telephone": "+919654785767",
-     "description": "Autevia builds websites, AI and automation for repeated work such as enquiry replies, reading bills, sorting email, bookings, invoices, data entry, approvals and reports, for small businesses in India.",
+     "description": "Autevia builds websites and automation using AI for repeated work such as enquiry replies, bookings, invoices, data entry, approvals and reports, for small businesses in India.",
      "areaServed": {"@type": "Country", "name": "India"}, "founder": {"@id": URL + "#founder"},
      "sameAs": ["https://www.instagram.com/autevia_automation"]},
     {"@type": "Person", "@id": URL + "#founder", "name": "Ekansh Jain", "jobTitle": "Founder", "sameAs": [LINKEDIN], "image": URL + "assets/ekansh-small.webp", "url": URL + "about.html", "worksFor": {"@id": URL + "#organization"}},
@@ -35,8 +35,8 @@ def service(id_, name, stype, path, desc):
             "areaServed": {"@type": "Country", "name": "India"}, "provider": {"@id": URL + "#organization"}}
 
 
-AUTO_SVC = service(URL + "#automation-service", "AI and business automation", "Business automation", "automation.html",
-                   "Automation of repeated work, with AI where it helps: replies on WhatsApp and email, reading bills and documents, bookings, reminders and follow-ups, leads, invoices, data entry, approvals and daily reports.")
+AUTO_SVC = service(URL + "#automation-service", "Business automation using AI", "Business automation", "automation.html",
+                   "Automation of repeated work, using AI: replies on WhatsApp and email, bookings, reminders and follow-ups, leads, invoices, data entry, approvals and daily reports.")
 WEB_SVC = service(URL + "#websites", "Websites", "Website design and development", "websites.html",
                   "Mobile-first website design, with domain, hosting and business email set up, and Google search and Maps listing basics.")
 
@@ -112,7 +112,7 @@ def page(path, title, desc, graph, body, cls="", index=True):
 </main>
 <footer class="foot"><div class="wrap">
 <a class="logo" href="/" aria-label="Autevia home">{LOGO}<span>Autevia</span></a>
-<p>Websites, AI and automation for small businesses in India.</p>
+<p>Websites and AI automation for small businesses in India.</p>
 <ul><li><a href="/automation.html">Business automation</a></li><li><a href="/websites.html">Websites</a></li><li><a href="{home}#packages">Packages</a></li><li><a href="/about.html">About Us</a></li><li><a href="{faq_at}#faq">FAQ</a></li></ul>
 <ul><li><a href="{TEL}">Call +91 96547 85767</a></li><li><a href="{WA}">WhatsApp</a></li><li><a href="mailto:hello@autevia.in">hello@autevia.in</a></li><li><a href="https://instagram.com/autevia_automation">Instagram</a></li><li><a href="{LINKEDIN}" rel="me">LinkedIn</a></li></ul>
 <small>&copy; 2026 Autevia. <a href="/privacy.html">Privacy</a></small>
@@ -145,7 +145,6 @@ def bubble(side, text, t=""):
 
 FAQ_HOME = [
     ("What kind of work can you automate?", "Almost any task that repeats: replying to enquiries, bookings and reminders, saving leads, follow-ups, invoices, data entry, approvals, reports and team alerts. The examples on this site are not a fixed list. Each automation is customised to your business, so if you do a task again and again, ask us."),
-    ("What does the AI do, and can I check it?", "It handles work that needs reading or writing: taking details from bills and forms, sorting email, drafting replies and answering questions from your own price list. You decide what it may do alone and what waits for your approval."),
     ("How much does it cost?", "Every project gets a fixed quote after a short call, based on what you need. You know the full price before any work starts."),
     ("How long does it take?", "It depends on scope. You get a delivery date with your quote."),
     ("My type of business is not listed. Can you still help?", "Yes. The clinic, salon, coaching and shop pages are only samples. If customers message you, book with you, order from you or ask for a price, the same work applies: restaurants, gyms, real estate, travel, repairs, events, consultants, wholesalers and more."),
@@ -166,8 +165,7 @@ def contact():
 <label for="q-name">Your name</label><input id="q-name" type="text" autocomplete="name">
 <fieldset><legend>What do you need?</legend>
 <label class="tick"><input type="checkbox" name="svc" value="a website"><span>Website</span></label>
-<label class="tick"><input type="checkbox" name="svc" value="automation"><span>Automation</span></label>
-<label class="tick"><input type="checkbox" name="svc" value="AI"><span>AI</span></label>
+<label class="tick"><input type="checkbox" name="svc" value="automation using AI"><span>Automation using AI</span></label>
 <label class="tick"><input type="checkbox" name="svc" value="some advice first"><span>Not sure yet</span></label></fieldset>
 <div class="send"><button class="btn" type="submit" value="wa">Continue on WhatsApp</button><button class="btn line" type="submit" value="mail">Continue by email</button></div>
 <p class="small">This opens WhatsApp or your email app with your message filled in. Nothing is sent until you press send.</p>
@@ -181,10 +179,10 @@ frames = "".join(f'<div class="site" data-site="{k}"{"" if k == "clinic" else " 
 DAY = [
     ("9:12 AM", "An enquiry is answered", "Prices, timings or the catalogue go back within seconds.", "WhatsApp to customer", "a1"),
     ("10:40 AM", "A booking is confirmed", "The slot is held, the diary is updated and a reminder is set.", "Diary", "s1"),
-    ("11:30 AM", "An email is sorted, with a reply drafted", "AI reads it, files it and drafts the reply. You check it and press send.", "Draft in Gmail", "e1"),
+    ("11:30 AM", "An email is sorted, with a reply drafted", "It is filed and the reply is ready. You check it and press send.", "Draft in Gmail", "e1"),
     ("12:05 PM", "A new lead is saved", "Forms, Instagram and WhatsApp all go into one list.", "Google Sheets", "l1"),
     ("2:30 PM", "An invoice goes out", "Sent when the work is done, followed up politely if unpaid.", "Invoice", "b1"),
-    ("4:15 PM", "A supplier bill is read", "AI takes the details from a photo or PDF and enters them for you.", "Accounts sheet", "p1"),
+    ("4:15 PM", "A supplier bill is read", "The details go from the photo or PDF into your accounts.", "Accounts sheet", "p1"),
     ("8:30 PM", "You get the day in one message", "Sales, leads and bookings, added up for you.", "WhatsApp to you", "n1"),
 ]
 D0 = {"a1": "Yes, 11:00 AM and 4:30 PM are free tomorrow. Reply 1 or 2 to book.", "s1": "Tomorrow, 4:30 PM. Cleaning, 30 minutes. Reminder set for 9:00 AM.", "l1": "Priya, tooth pain, first visit. From Instagram.", "b1": "Consultation ₹300, cleaning ₹900. Total ₹1,200. Paid by UPI.", "e1": "Filed under Insurance. Hello, the treatment summary you asked for is attached.", "p1": "City Dental Supply, bill 1042. ₹7,800, due 15 January. Clinic supplies.", "n1": "18 patients seen. 7 new bookings. 3 check-up reminders sent."}
@@ -197,14 +195,14 @@ grid = "".join(f'<li><div class="screen" aria-hidden="true">{inert(SITES[k])}</d
 # the other two demos. Text marked data-b and data-o is filled per type of business in site.js
 SHOW = '<fieldset class="types show-t"><legend class="vh">Choose an example</legend>' + "".join(
     f'<label><input type="radio" name="show" value="{k}"{" checked" if k == "wa" else ""}><span>{v}</span></label>'
-    for k, v in [("wa", "WhatsApp reply"), ("bill", "Bill read by AI"), ("ok", "Approval")]) + "</fieldset>"
+    for k, v in [("wa", "WhatsApp reply"), ("bill", "Bill entry"), ("ok", "Approval")]) + "</fieldset>"
 
 FLOW_BILL = """<div class="flow" data-show="bill" hidden>
 <figure class="f-site"><figcaption><b>A bill arrives</b> <span>as a photo or PDF</span></figcaption><div class="browser desk"><div class="paper">
 <div class="pa-h"><b data-b="from">City Dental Supply</b><span>Bill 1042</span></div><p>To: <span data-n>Your Business</span></p>
 <table><tbody><tr><td data-b="i1">Gloves, 10 boxes</td><td data-b="a1">₹3,200</td></tr><tr><td data-b="i2">Composite kit</td><td data-b="a2">₹4,600</td></tr></tbody><tfoot><tr><td>Total</td><td data-b="total">₹7,800</td></tr></tfoot></table>
 <p>Due 15 January</p></div><button class="btn" type="button" id="bill-go">Read this bill</button></div></figure>
-<figure class="f-phone"><figcaption><b>AI reads it</b> <span>and fills the fields</span></figcaption><div class="phone"><div class="ph-top"><b id="bill-s" role="status">Waiting for a bill</b></div>
+<figure class="f-phone"><figcaption><b>It is read</b> <span>and the fields fill in</span></figcaption><div class="phone"><div class="ph-top"><b id="bill-s" role="status">Waiting for a bill</b></div>
 <dl class="got" id="got"><div><dt>Supplier</dt><dd data-b="from">City Dental Supply</dd></div><div><dt>Bill number</dt><dd>1042</dd></div><div><dt>Total</dt><dd data-b="total">₹7,800</dd></div><div><dt>Due</dt><dd>15 January</dd></div><div><dt>Category</dt><dd data-b="cat">Clinic supplies</dd></div></dl></div></figure>
 <figure class="f-rec"><figcaption><b>Your accounts sheet</b> <span>is up to date</span></figcaption><div class="rec"><ol class="rows" id="bill-r"><li><span>1041</span><div><b>Internet</b><i>₹1,180, paid</i></div></li><li><span>1040</span><div><b>Electricity</b><i>₹4,150, paid</i></div></li></ol><p class="rec-t">Nothing typed by hand</p></div></figure>
 </div>"""
@@ -223,7 +221,7 @@ NOT_LISTED = """<div class="any"><h3>Not one of these? That&rsquo;s fine.</h3><p
 
 HOME = f"""
 <section class="hero"><div class="wrap">
-<div class="hero-t"><h1>Websites, AI and automation for small businesses</h1>
+<div class="hero-t"><h1>Websites and AI automation for small businesses</h1>
 <div><p class="lead">We build your website and automate the work behind it: messages, bookings, bills, data entry, approvals and reports. Everything is customised to your business.</p>
 <p class="cta"><a class="btn" href="#contact">Get a fixed quote</a><a class="btn line" href="{TEL}">Call us</a><a class="tlink" href="#services">What we do</a></p></div></div>
 </div></section>
@@ -247,10 +245,8 @@ HOME = f"""
 <div class="do-grid">
 <div><h3>Websites</h3><p>A site people trust, that says what you offer and makes it easy to reach you.</p>
 <ul><li>Designed for your business, phone first</li><li>Domain, hosting and business email set up</li><li>Google search and Maps basics</li><li>WhatsApp, call and enquiry buttons</li></ul><a class="tlink" href="/websites.html">See website samples</a></div>
-<div><h3>Automation</h3><p>Any task you repeat by hand, done for you in the background, in the tools you already use.</p>
+<div><h3>Automation using AI</h3><p>Any task you repeat by hand, done for you in the background, in the tools you already use.</p>
 <ul><li>Replies on WhatsApp and email</li><li>Bookings, reminders and follow-ups</li><li>Invoices, payment reminders and reports</li><li>Data entry, approvals and connecting your tools</li></ul><a class="tlink" href="/automation.html">See what can be automated</a></div>
-<div><h3>AI</h3><p>For the work that needs reading, sorting or writing. You choose what waits for your approval.</p>
-<ul><li>Bills and forms read into your sheets</li><li>Email sorted, replies drafted</li><li>Answers from your own price list</li><li>Long documents summed up</li></ul><a class="tlink" href="/automation.html#ai">See what AI can do</a></div>
 </div></div></section>
 
 <section class="day" id="examples"><div class="wrap">
@@ -285,8 +281,8 @@ HOME = f"""
 {faq(FAQ_HOME, "Common questions")}
 """
 
-page("index.html", "Websites, AI &amp; Automation for Small Businesses | Autevia",
-     "Autevia builds websites, AI and automation for small businesses in India: enquiries, bookings, bills, approvals and reports, customised to you. Fixed quotes.",
+page("index.html", "Websites &amp; AI Automation for Small Businesses | Autevia",
+     "Autevia builds websites and automation using AI for small businesses in India: enquiries, bookings, bills, approvals and reports, customised to you. Fixed quotes.",
      ORG + [AUTO_SVC, WEB_SVC, faq_ld(FAQ_HOME)], HOME, "home")
 
 # ------------------------------------------------------------ automation
@@ -307,12 +303,6 @@ jobs = "".join(f"""<li class="job"><input type="checkbox" id="j{i}" data-job="{n
 jobs += '''<li class="job"><input type="checkbox" id="jx" data-job="Something else"><div><label for="jx"><b>Something else</b></label><input class="other-job" id="jx-t" type="text" maxlength="80" placeholder="Describe the task in a few words" aria-label="Describe the other task"></div>
 <div class="mins"><input type="number" id="mx" min="5" max="240" step="5" value="20" inputmode="numeric" aria-label="Minutes a day spent on the other task"><span>min a day</span></div></li>'''
 
-AI_JOBS = [
-    ("Reading documents", "Bills, forms and PDFs are read, and the details go into your sheet or accounts. Anything unclear is marked for you to check."),
-    ("Email", "Messages are sorted by what they need, with a reply drafted for you to send."),
-    ("Customer questions", "Answers come from your own price list, timings and policies. If the answer is not there, the question goes to you."),
-    ("Summaries", "Long messages, reviews and documents become a few lines you can act on."),
-]
 FAQ_AUTO = [
     ("What can you automate for my business?", "Almost any task that repeats. Common ones are replies on WhatsApp and email, bookings and reminders, lead capture, follow-ups, invoices and payment reminders, data entry between tools, approvals, daily reports and team alerts. If yours is not on the list, describe it and we will tell you honestly whether it can be automated."),
     ("Which tools does the automation connect to?", "WhatsApp, Gmail, Google Sheets, Instagram, Razorpay, Shopify, Zoho and most other tools small businesses already use in India."),
@@ -322,21 +312,19 @@ FAQ_AUTO = [
 AUTO = f"""
 <section class="hero sub"><div class="wrap hero-t">
 <h1>We automate the work you repeat every day</h1>
-<p class="lead">Business automation for small businesses in India, from replies and invoices to data entry, documents and approvals, using the tools you already have. Tick what you do by hand and see what it adds up to.</p></div></section>
+<p class="lead">Automation using AI for small businesses in India, from replies and invoices to data entry, documents and approvals, using the tools you already have. Tick what you do by hand and see what it adds up to.</p></div></section>
 <section class="jobs"><div class="wrap jobs-grid">
 <ul>{jobs}</ul>
 <aside class="sum" aria-live="polite"><p class="sum-h">By hand, every month</p><p class="sum-n"><b id="sum-h">0</b> hours</p><p id="sum-t">Tick the jobs you do yourself. Change the minutes to match your day.</p><a class="btn" id="sum-a" href="{WA}?text=Hi%20Autevia%2C%20I%20would%20like%20to%20automate%20some%20daily%20work.">Send this list on WhatsApp</a><small>We ticked two to start you off. Counted over 26 working days.</small></aside>
 </div></section>
-<section class="ai" id="ai"><div class="wrap split"><div><h2>Where AI helps</h2><p class="lead">Some work needs reading, sorting or writing. AI does the first pass, and you decide what waits for your approval.</p></div>
-<dl class="incl">{"".join(f"<div><dt>{h}</dt><dd>{t}</dd></div>" for h, t in AI_JOBS)}</dl></div></section>
 <section class="any-s"><div class="wrap"><div class="any"><h3>Your work is not on the list?</h3><p>These are examples, not all we offer. Every automation is customised to your business, your customers and the way you work.</p><a class="btn" href="#contact">Tell us what you need</a></div></div></section>
 <section class="tools"><div class="wrap split"><h2>It works with what you already have</h2><p class="big">WhatsApp, Gmail, Google Sheets, Instagram, Razorpay, Shopify, Zoho, and most other tools a small business in India runs on.</p></div></section>
 <section class="who"><div class="wrap split"><h2>How a project runs</h2>
 <ol class="steps"><li><b>Short call</b>We talk about your business and what eats up your time.</li><li><b>Fixed quote</b>You get the price and a delivery date before any work starts.</li><li><b>Build and test</b>Each workflow is tested against your real tools before it is switched on.</li><li><b>Handover</b>We show you how to make simple changes, and stay on WhatsApp for support.</li></ol></div></section>
 {faq(FAQ_AUTO, "Common questions")}
 """
-page("automation.html", "AI &amp; Business Automation for Small Businesses in India | Autevia",
-     "AI and business automation for small businesses in India: replies, bookings, bills, data entry, approvals and reports, customised to you. Fixed quote.",
+page("automation.html", "Business Automation Using AI for Small Businesses | Autevia",
+     "Business automation using AI for small businesses in India: replies, bookings, bills, data entry, approvals and reports, customised to you. Fixed quote.",
      ORG + [AUTO_SVC, crumbs("Business automation", "automation.html"), faq_ld(FAQ_AUTO)], AUTO, "p-auto")
 
 # -------------------------------------------------------------- websites
