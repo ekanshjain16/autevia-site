@@ -189,6 +189,20 @@
     $('.jobs').addEventListener('input', sum); sum();
   }
 
+  /* ---- price list questions on the AI page ---- */
+  var qa = $('#qa');
+  if (qa) {
+    var light = function (r) { $$('[data-row]').forEach(function (e) { e.classList.toggle('lit', r.split(' ').indexOf(e.dataset.row) > -1); }); };
+    var say = function (side, text) { var b = document.createElement('div'); b.className = 'bub pop ' + side; b.textContent = text; qa.appendChild(b); while (qa.children.length > 8) qa.firstChild.remove(); return b; };
+    light('spa');
+    $('#qa-b').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      stop(); light(''); say('in', b.textContent);
+      later(function () { light(b.dataset.rows); }, 450);
+      later(function () { say('out', b.dataset.a); }, 1000);
+    });
+  }
+
   /* ---- quote form ---- */
   var q = $('#quote');
   if (q) {
