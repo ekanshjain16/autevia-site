@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes index.html, automation.html, websites.html, about.html and 404.html.
+"""Writes index.html, automation.html, websites.html, ai.html, about.html and 404.html.
 Run from the repo root: python3 _src/build.py
 CSS and JS are plain files in /assets and are not generated."""
 import hashlib, json, pathlib, sys
@@ -39,6 +39,9 @@ AUTO_SVC = service(URL + "#automation-service", "Business automation", "Business
                    "Automation of repeated work: replies on WhatsApp and email, bookings, reminders and follow-ups, leads, invoices, data entry, approvals and daily reports.")
 WEB_SVC = service(URL + "#websites", "Websites", "Website design and development", "websites.html",
                   "Mobile-first website design, with domain, hosting and business email set up, and Google search and Maps listing basics.")
+
+AI_SVC = service(URL + "#ai-service", "AI for small businesses", "AI solutions", "ai.html",
+                 "AI built into a website or daily work and planned around the business, for example answering customer questions from a price list, reading bills and forms, drafting email replies and summing up long documents.")
 
 
 def crumbs(name, path):
@@ -103,7 +106,7 @@ def page(path, title, desc, graph, body, cls="", index=True):
 <a class="wide"{cur('index.html')} href="/">Home</a>
 <a class="wide"{cur('about.html')} href="/about.html">About Us</a>
 <details class="dd"><summary><span class="d-only">Services</span><span class="m-only">Menu</span></summary><div>
-<a class="m-only"{cur('index.html')} href="/">Home</a><a class="m-only"{cur('about.html')} href="/about.html">About Us</a><a{cur('automation.html')} href="/automation.html">Business automation</a><a{cur('websites.html')} href="/websites.html">Websites</a><a href="{home}#ai">AI</a><a href="{home}#packages">Packages</a></div></details>
+<a class="m-only"{cur('index.html')} href="/">Home</a><a class="m-only"{cur('about.html')} href="/about.html">About Us</a><a{cur('automation.html')} href="/automation.html">Business automation</a><a{cur('websites.html')} href="/websites.html">Websites</a><a{cur('ai.html')} href="/ai.html">AI</a><a href="{home}#packages">Packages</a></div></details>
 <a class="btn" href="#contact">Contact Us</a>
 </nav></div></header>
 <main id="main">
@@ -113,7 +116,7 @@ def page(path, title, desc, graph, body, cls="", index=True):
 <footer class="foot"><div class="wrap">
 <a class="logo" href="/" aria-label="Autevia home">{LOGO}<span>Autevia</span></a>
 <p>Websites, AI and automation for small businesses in India.</p>
-<ul><li><a href="/automation.html">Business automation</a></li><li><a href="/websites.html">Websites</a></li><li><a href="{home}#ai">AI</a></li><li><a href="{home}#packages">Packages</a></li><li><a href="/about.html">About Us</a></li><li><a href="{faq_at}#faq">FAQ</a></li></ul>
+<ul><li><a href="/automation.html">Business automation</a></li><li><a href="/websites.html">Websites</a></li><li><a href="/ai.html">AI</a></li><li><a href="{home}#packages">Packages</a></li><li><a href="/about.html">About Us</a></li><li><a href="{faq_at}#faq">FAQ</a></li></ul>
 <ul><li><a href="{TEL}">Call +91 96547 85767</a></li><li><a href="{WA}">WhatsApp</a></li><li><a href="mailto:hello@autevia.in">hello@autevia.in</a></li><li><a href="https://instagram.com/autevia_automation">Instagram</a></li><li><a href="{LINKEDIN}" rel="me">LinkedIn</a></li></ul>
 <small>&copy; 2026 Autevia. <a href="/privacy.html">Privacy</a></small>
 </div></footer>
@@ -249,7 +252,7 @@ HOME = f"""
 <div><h3>Automation</h3><p>Any task you repeat by hand, done for you in the background, in the tools you already use.</p>
 <ul><li>Replies on WhatsApp and email</li><li>Bookings, reminders and follow-ups</li><li>Invoices, payment reminders and reports</li><li>Data entry, approvals and connecting your tools</li></ul><a class="tlink" href="/automation.html">See what can be automated</a></div>
 <div id="ai"><h3>AI</h3><p>AI built into your website or your daily work, planned around your business. For example:</p>
-<ul><li>Answering customer questions from your price list</li><li>Reading bills and forms</li><li>Drafting email replies</li><li>Summing up long documents</li></ul><a class="tlink" href="#contact">Talk to us about AI</a></div>
+<ul><li>Answering customer questions from your price list</li><li>Reading bills and forms</li><li>Drafting email replies</li><li>Summing up long documents</li></ul><a class="tlink" href="/ai.html">See how AI can help</a></div>
 </div></div></section>
 
 <section class="day" id="examples"><div class="wrap">
@@ -286,7 +289,7 @@ HOME = f"""
 
 page("index.html", "Websites, AI &amp; Automation for Small Businesses | Autevia",
      "Autevia builds websites, AI and automation for small businesses in India: enquiries, bookings, bills, approvals and reports, customised to you. Fixed quotes.",
-     ORG + [AUTO_SVC, WEB_SVC, faq_ld(FAQ_HOME)], HOME, "home")
+     ORG + [AUTO_SVC, WEB_SVC, AI_SVC, faq_ld(FAQ_HOME)], HOME, "home")
 
 # ------------------------------------------------------------ automation
 JOBS = [
@@ -359,6 +362,65 @@ WEB = f"""
 page("websites.html", "Website Design for Small Businesses in India | Autevia",
      "Mobile-first website design for small businesses in India, with domain, hosting, business email and Google basics set up. Fixed quote before work starts.",
      ORG + [WEB_SVC, crumbs("Websites", "websites.html"), faq_ld(FAQ_WEB)], WEB, "p-web")
+
+# -------------------------------------------------------------------- ai
+PRICES = [("cut", "Haircut", "45 min", "₹450"), ("spa", "Hair spa", "60 min", "₹900"), ("col", "Colour", "2 hours", "₹2,200"), ("bri", "Bridal trial", "90 min", "₹1,500")]
+prices = "".join(f'<tr data-row="{k}"><td>{n}</td><td>{t}</td><td>{p}</td></tr>' for k, n, t, p in PRICES)
+ASKS = [
+    ("spa", "How much is a hair spa?", "A hair spa is ₹900 and takes 60 minutes."),
+    ("cut col", "Haircut and colour together?", "A haircut is ₹450 and colour is ₹2,200, so ₹2,650 for both. Please keep about 2 hours 45 minutes."),
+    ("hrs", "Are you open on Sunday?", "Yes, we are open every day from 10 AM to 9 PM."),
+    ("", "Do you do make-up at home?", "That is not on our list, so I have passed your question to the team. They will reply to you here."),
+]
+asks = "".join(f'<button type="button" data-rows="{r}" data-a="{a}">{q}</button>' for r, q, a in ASKS)
+
+
+def ex(title, text, in_l, in_h, out_l, out_h):
+    return f"""<li class="ex"><div><h3>{title}</h3><p>{text}</p></div><div class="ex-p"><span>{in_l}</span>{in_h}</div><div class="ex-p out"><span>{out_l}</span>{out_h}</div></li>"""
+
+
+EXAMPLES = ex("Reading bills and forms", "A photo or PDF is read and the details go where you need them. Anything unclear is marked for you to check.",
+              "Photo of a bill", "<p>City Dental Supply, bill 1042. Gloves ₹3,200, composite kit ₹4,600. Total ₹7,800. Pay by 15 January.</p>",
+              "Row in your sheet", "<dl><div><dt>Supplier</dt><dd>City Dental Supply</dd></div><div><dt>Total</dt><dd>₹7,800</dd></div><div><dt>Due</dt><dd>15 January</dd></div></dl>")
+EXAMPLES += ex("Drafting email replies", "The email is read and a reply is written from your own information. You check it, change what you like and send it.",
+               "Email from a customer", "<p>Hi, do you have the Class 11 Physics timings and fees? My son would like to try one class first.</p>",
+               "Draft, ready for you", "<p>Hello, Class 11 Physics is on Tuesday, Thursday and Saturday at 6:30 AM. The fee is ₹2,500 a month, and the first class is free. Shall I keep a seat for Tuesday?</p>")
+EXAMPLES += ex("Summing up long documents", "Agreements, reports and long message threads become a few lines, so you know what to look at first.",
+               "Shop rent agreement", "<p>14 pages, with rent terms on page 2, notice on page 6 and repairs on page 9.</p>",
+               "Summary", "<ul><li>Rent goes up 5% every April.</li><li>Either side gives 3 months&rsquo; notice.</li><li>Repairs above ₹5,000 are the owner&rsquo;s. See page 9.</li></ul>")
+
+CONTROL = [
+    ("You choose what needs approval", "Some replies can go out alone. Others can wait for your yes. We agree on this before anything is switched on."),
+    ("It works from your information", "Your prices, timings and policies are the source. When the answer is not there, the question goes to you."),
+    ("You know where your data goes", "Before we build, we tell you which AI service is used and what information it sees."),
+    ("Tested on your real work", "We try it on your own questions and documents, and show you the results, before your customers see it."),
+]
+FAQ_AI = [
+    ("What can AI do for my business?", "It helps with work that needs reading or writing. Common examples are answering customer questions from your price list, reading bills and forms, drafting email replies and summing up long documents. These are only examples. Tell us what takes up your time, and we will tell you honestly whether AI can help."),
+    ("What is the difference between AI and automation?", "Automation follows fixed steps, such as sending a reminder the day before a booking. AI handles things that are different each time, such as a question in a customer's own words. Many projects use both. If simple automation is enough, we will say so."),
+    ("Can AI make mistakes?", "Yes, it can. That is why we test it on your real work, keep it to your own information, and let you choose what waits for your approval."),
+    ("Does it work in Hindi and other languages?", "AI can read and write Hindi, English and a mix of both. For other Indian languages, we test with your own examples first."),
+    ("How much does it cost?", "Every project gets a fixed quote after a short call. If the AI service you use has its own running cost, the quote says so before any work starts."),
+]
+AI = f"""
+<section class="hero sub"><div class="wrap hero-t"><h1>AI for the work that needs reading and writing</h1>
+<div><p class="lead">AI for small businesses in India, built into your website or your daily work. It takes the first pass, and you stay in charge.</p><p class="cta"><a class="btn" href="#contact">Get a fixed quote</a><a class="tlink" href="#more">See more examples</a></p></div></div></section>
+<section class="qa-s"><div class="wrap"><h2>Answers from your own price list</h2>
+<p class="lead">Choose a question a customer might ask, and see where the answer comes from.</p>
+<div class="qa"><div class="qa-l"><p class="qa-h"><b>Your price list</b> <span>a sample salon</span></p><table><tbody>{prices}<tr data-row="hrs"><td>Open</td><td>Every day</td><td>10 AM to 9 PM</td></tr></tbody></table></div>
+<div class="qa-c"><div class="qa-log" id="qa" role="log" aria-label="Sample answers">{bubble("in", ASKS[0][1])}{bubble("out", ASKS[0][2])}</div>
+<div class="qa-b" id="qa-b">{asks}</div></div></div>
+<p class="small">A sample with set questions. Yours would answer in your customers&rsquo; own words, on your website, WhatsApp or email.</p></div></section>
+<section class="exs" id="more"><div class="wrap"><h2>Three more examples</h2><ul>{EXAMPLES}</ul>
+<div class="any"><h3>These are only examples</h3><p>What AI does for you depends on your business, your customers and the way you work. We plan it with you after a short call.</p><a class="btn" href="#contact">Tell us what you need</a></div></div></section>
+<section class="tools"><div class="wrap split"><h2>You stay in charge</h2><dl class="incl">{"".join(f"<div><dt>{h}</dt><dd>{t}</dd></div>" for h, t in CONTROL)}</dl></div></section>
+<section class="who"><div class="wrap split"><h2>How a project runs</h2>
+<ol class="steps"><li><b>Short call</b>We talk about your work and where AI would help, if at all.</li><li><b>Fixed quote</b>You get the price and a delivery date before any work starts.</li><li><b>Build and test</b>You see it work on your own questions and documents.</li><li><b>Handover</b>We show you how to use it and stay on hand for changes.</li></ol></div></section>
+{faq(FAQ_AI, "Common questions")}
+"""
+page("ai.html", "AI for Small Businesses in India | Autevia",
+     "AI for small businesses in India: answer customer questions, read bills and forms, draft email replies and sum up documents. Planned around you, fixed quote.",
+     ORG + [AI_SVC, crumbs("AI", "ai.html"), faq_ld(FAQ_AI)], AI, "p-ai")
 
 # ----------------------------------------------------------------- about
 RULES = [
