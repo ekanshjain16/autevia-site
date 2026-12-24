@@ -22,7 +22,7 @@ LOGO = '<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect
 ORG = [
     {"@type": "Organization", "@id": URL + "#organization", "name": "Autevia", "url": URL,
      "logo": URL + "assets/logo.png", "image": URL + "assets/share.png", "email": "hello@autevia.in", "telephone": "+919654785767",
-     "description": "Autevia automates repeated work such as enquiry replies, bookings, invoices, data entry, approvals and reports, and builds websites for small businesses in India.",
+     "description": "Autevia builds websites, AI and automation for repeated work such as enquiry replies, bookings, invoices, data entry, approvals and reports, for small businesses in India.",
      "areaServed": {"@type": "Country", "name": "India"}, "founder": {"@id": URL + "#founder"},
      "sameAs": ["https://www.instagram.com/autevia_automation"]},
     {"@type": "Person", "@id": URL + "#founder", "name": "Ekansh Jain", "jobTitle": "Founder", "sameAs": [LINKEDIN], "image": URL + "assets/ekansh-small.webp", "url": URL + "about.html", "worksFor": {"@id": URL + "#organization"}},
@@ -112,7 +112,7 @@ def page(path, title, desc, graph, body, cls="", index=True):
 </main>
 <footer class="foot"><div class="wrap">
 <a class="logo" href="/" aria-label="Autevia home">{LOGO}<span>Autevia</span></a>
-<p>Websites and automation for small businesses in India.</p>
+<p>Websites, AI and automation for small businesses in India.</p>
 <ul><li><a href="/automation.html">Business automation</a></li><li><a href="/websites.html">Websites</a></li><li><a href="{home}#packages">Packages</a></li><li><a href="/about.html">About Us</a></li><li><a href="{faq_at}#faq">FAQ</a></li></ul>
 <ul><li><a href="{TEL}">Call +91 96547 85767</a></li><li><a href="{WA}">WhatsApp</a></li><li><a href="mailto:hello@autevia.in">hello@autevia.in</a></li><li><a href="https://instagram.com/autevia_automation">Instagram</a></li><li><a href="{LINKEDIN}" rel="me">LinkedIn</a></li></ul>
 <small>&copy; 2026 Autevia. <a href="/privacy.html">Privacy</a></small>
@@ -144,7 +144,7 @@ def bubble(side, text, t=""):
 
 
 FAQ_HOME = [
-    ("What kind of work can you automate?", "Almost any task that repeats, not only WhatsApp: replying to enquiries, bookings and reminders, saving leads, follow-ups, invoices, data entry, approvals, reports and team alerts. If you do it the same way every time, ask us."),
+    ("What kind of work can you automate?", "Almost any task that repeats: replying to enquiries, bookings and reminders, saving leads, follow-ups, invoices, data entry, approvals, reports and team alerts. The examples on this site are not a fixed list. Each automation is customised to your business, so if you do a task again and again, ask us."),
     ("How much does it cost?", "Every project gets a fixed quote after a short call, based on what you need. You know the full price before any work starts."),
     ("How long does it take?", "It depends on scope. You get a delivery date with your quote."),
     ("My type of business is not listed. Can you still help?", "Yes. The clinic, salon, coaching and shop pages are only samples. If customers message you, book with you, order from you or ask for a price, the same work applies: restaurants, gyms, real estate, travel, repairs, events, consultants, wholesalers and more."),
@@ -166,9 +166,10 @@ def contact():
 <fieldset><legend>What do you need?</legend>
 <label class="tick"><input type="checkbox" name="svc" value="a website"><span>Website</span></label>
 <label class="tick"><input type="checkbox" name="svc" value="automation"><span>Automation</span></label>
+<label class="tick"><input type="checkbox" name="svc" value="AI"><span>AI</span></label>
 <label class="tick"><input type="checkbox" name="svc" value="some advice first"><span>Not sure yet</span></label></fieldset>
-<button class="btn" type="submit">Continue on WhatsApp</button>
-<p class="small">This opens WhatsApp with your message filled in. Nothing is sent until you press send.</p>
+<div class="send"><button class="btn" type="submit" value="wa">Continue on WhatsApp</button><button class="btn line" type="submit" value="mail">Continue by email</button></div>
+<p class="small">This opens WhatsApp or your email app with your message filled in. Nothing is sent until you press send.</p>
 </form></div></section>"""
 
 
@@ -179,52 +180,83 @@ frames = "".join(f'<div class="site" data-site="{k}"{"" if k == "clinic" else " 
 DAY = [
     ("9:12 AM", "An enquiry is answered", "Prices, timings or the catalogue go back within seconds.", "WhatsApp to customer", "a1"),
     ("10:40 AM", "A booking is confirmed", "The slot is held, the diary is updated and a reminder is set.", "Diary", "s1"),
+    ("11:30 AM", "An email is sorted, with a reply drafted", "It is filed and the reply is ready. You check it and press send.", "Draft in Gmail", "e1"),
     ("12:05 PM", "A new lead is saved", "Forms, Instagram and WhatsApp all go into one list.", "Google Sheets", "l1"),
     ("2:30 PM", "An invoice goes out", "Sent when the work is done, followed up politely if unpaid.", "Invoice", "b1"),
-    ("4:15 PM", "A quiet lead gets a follow-up", "Two days without a reply, one message, no nagging.", "WhatsApp to customer", "f1"),
-    ("6:20 PM", "A review is requested", "Asked after the visit or delivery, with the link included.", "WhatsApp to customer", "r1"),
+    ("4:15 PM", "A supplier bill is read", "The details go from the photo or PDF into your accounts.", "Accounts sheet", "p1"),
     ("8:30 PM", "You get the day in one message", "Sales, leads and bookings, added up for you.", "WhatsApp to you", "n1"),
 ]
-D0 = {"a1": "Yes, 11:00 AM and 4:30 PM are free tomorrow. Reply 1 or 2 to book.", "s1": "Tomorrow, 4:30 PM. Cleaning, 30 minutes. Reminder set for 9:00 AM.", "l1": "Priya, tooth pain, first visit. From Instagram.", "b1": "Consultation ₹300, cleaning ₹900. Total ₹1,200. Paid by UPI.", "f1": "Hello, would you like the doctor to call and explain the options for braces?", "r1": "Thank you for coming in today. If the visit went well, a short Google review helps other patients find us.", "n1": "18 patients seen. 7 new bookings. 3 check-up reminders sent."}
+D0 = {"a1": "Yes, 11:00 AM and 4:30 PM are free tomorrow. Reply 1 or 2 to book.", "s1": "Tomorrow, 4:30 PM. Cleaning, 30 minutes. Reminder set for 9:00 AM.", "l1": "Priya, tooth pain, first visit. From Instagram.", "b1": "Consultation ₹300, cleaning ₹900. Total ₹1,200. Paid by UPI.", "e1": "Filed under Insurance. Hello, the treatment summary you asked for is attached.", "p1": "City Dental Supply, bill 1042. ₹7,800, due 15 January. Clinic supplies.", "n1": "18 patients seen. 7 new bookings. 3 check-up reminders sent."}
 day = "".join(f'<li><time>{t}</time><div><h3>{h}</h3><p>{p}</p></div><div class="msg"><span>{l}</span><p data-d="{k}">{D0[k]}</p></div></li>' for t, h, p, l, k in DAY)
 
 grid = "".join(f'<li><div class="screen" aria-hidden="true">{inert(SITES[k])}</div><p><b>{t}</b> {c}</p></li>' for k, t, c in [
     ("salon", "Salon.", "Prices up front, every service bookable."), ("coaching", "Coaching classes.", "The timetable is the homepage."),
     ("shop", "Handloom shop.", "The fabric does the selling."), ("clinic", "Dental clinic.", "Free slots on the first screen.")])
 
+# the other two demos. Text marked data-b and data-o is filled per type of business in site.js
+SHOW = '<fieldset class="types show-t"><legend class="vh">Choose an example</legend>' + "".join(
+    f'<label><input type="radio" name="show" value="{k}"{" checked" if k == "wa" else ""}><span>{v}</span></label>'
+    for k, v in [("wa", "WhatsApp reply"), ("bill", "Bill entry"), ("ok", "Approval")]) + "</fieldset>"
+
+FLOW_BILL = """<div class="flow" data-show="bill" hidden>
+<figure class="f-site"><figcaption><b>A bill arrives</b> <span>as a photo or PDF</span></figcaption><div class="browser desk"><div class="paper">
+<div class="pa-h"><b data-b="from">City Dental Supply</b><span>Bill 1042</span></div><p>To: <span data-n>Your Business</span></p>
+<table><tbody><tr><td data-b="i1">Gloves, 10 boxes</td><td data-b="a1">₹3,200</td></tr><tr><td data-b="i2">Composite kit</td><td data-b="a2">₹4,600</td></tr></tbody><tfoot><tr><td>Total</td><td data-b="total">₹7,800</td></tr></tfoot></table>
+<p>Due 15 January</p></div><button class="btn" type="button" id="bill-go">Read this bill</button></div></figure>
+<figure class="f-phone"><figcaption><b>It is read</b> <span>and the fields fill in</span></figcaption><div class="phone"><div class="ph-top"><b id="bill-s" role="status">Waiting for a bill</b></div>
+<dl class="got" id="got"><div><dt>Supplier</dt><dd data-b="from">City Dental Supply</dd></div><div><dt>Bill number</dt><dd>1042</dd></div><div><dt>Total</dt><dd data-b="total">₹7,800</dd></div><div><dt>Due</dt><dd>15 January</dd></div><div><dt>Category</dt><dd data-b="cat">Clinic supplies</dd></div></dl></div></figure>
+<figure class="f-rec"><figcaption><b>Your accounts sheet</b> <span>is up to date</span></figcaption><div class="rec"><ol class="rows" id="bill-r"><li><span>1041</span><div><b>Internet</b><i>₹1,180, paid</i></div></li><li><span>1040</span><div><b>Electricity</b><i>₹4,150, paid</i></div></li></ol><p class="rec-t">Nothing typed by hand</p></div></figure>
+</div>"""
+
+FLOW_OK = """<div class="flow" data-show="ok" hidden>
+<figure class="f-site"><figcaption><b>Your team asks</b> <span>with a short form</span></figcaption><div class="browser desk"><div class="paper">
+<div class="pa-h"><b>New request</b><span data-n>Your Business</span></div>
+<dl class="req"><div><dt>From</dt><dd data-o="who">Neha, front desk</dd></div><div><dt>Request</dt><dd data-o="what">Leave, 2 days</dd></div><div><dt>Details</dt><dd data-o="why">Friday and Saturday. Ravi will cover.</dd></div></dl></div>
+<button class="btn" type="button" id="ok-go">Send for approval</button></div></figure>
+<figure class="f-phone"><figcaption><b>You decide</b> <span id="ok-h">on your phone</span></figcaption><div class="phone"><div class="ph-top"><b id="ok-s" role="status">No requests waiting</b></div>
+<div class="ask-c" id="ok-c" hidden><p><b data-o="what">Leave, 2 days</b><span data-o="who">Neha, front desk</span><span data-o="why">Friday and Saturday. Ravi will cover.</span></p><div><button class="btn" type="button" data-v="Approved">Approve</button><button class="btn line" type="button" data-v="Declined">Decline</button></div></div></div></figure>
+<figure class="f-rec"><figcaption><b>Your records</b> <span>show who decided</span></figcaption><div class="rec"><ol class="rows" id="ok-r"><li><span>Tue</span><div><b>Advance, ₹2,000</b><i>Approved by you</i></div></li><li><span>Mon</span><div><b>New printer, ₹9,500</b><i>Declined by you</i></div></li></ol><p class="rec-t">The team is told straight away</p></div></figure>
+</div>"""
+
 NOT_LISTED = """<div class="any"><h3>Not one of these? That&rsquo;s fine.</h3><p>These are only samples. If customers message you, book with you, order from you or ask for a price, we can build for you: restaurants, gyms, real estate, travel, repairs, events, consultants, wholesalers and more.</p><a class="btn" href="#contact">Tell us what you do</a></div>"""
 
 HOME = f"""
 <section class="hero"><div class="wrap">
-<div class="hero-t"><h1>Websites and automation for small businesses</h1>
-<div><p class="lead">We build your website and automate the work behind it: messages, bookings, invoices, data entry, approvals and reports. If a task repeats, it can run on its own.</p>
+<div class="hero-t"><h1>Websites, AI and automation for small businesses</h1>
+<div><p class="lead">We build your website and automate the work behind it: messages, bookings, bills, data entry, approvals and reports. Everything is customised to your business.</p>
 <p class="cta"><a class="btn" href="#contact">Get a fixed quote</a><a class="btn line" href="{TEL}">Call us</a><a class="tlink" href="#services">What we do</a></p></div></div>
 </div></section>
 <section class="demo-s"><div class="wrap"><div class="demo">
 <div class="demo-bar">{namer("nm-hero")}</div>
-<div class="flow">
+{SHOW}
+<div class="flow" data-show="wa">
 <figure class="f-site"><figcaption><b>Your website</b> <span id="hint">Choose a time slot to try it</span></figcaption><div class="browser"><div class="addr" aria-hidden="true"><span id="addr">yourbusiness.in</span></div><div class="view" id="view">{frames}</div></div></figure>
 <figure class="f-phone"><figcaption><b>Automatic reply</b> <span>here on WhatsApp</span></figcaption><div class="phone"><div class="ph-top"><b data-n>Your Business</b></div>
 <div class="ph-chat" id="chat" role="log" aria-label="Sample automatic replies">{bubble("in", "Hello, are you open today?", "9:00")}{bubble("out", "Good morning. Yes, 10 to 2 and 4 to 8. Would you like to book a visit?", "9:00")}</div></div></figure>
 <figure class="f-rec"><figcaption><b>Your records</b> <span>fill themselves in</span></figcaption><div class="rec"><ol id="rec"><li><span>9:00</span><div><b>Enquiry, opening hours</b><i>Answered</i></div></li><li><span>8:45</span><div><b>Reminders for today</b><i>Sent</i></div></li></ol><p class="rec-t"><b id="rec-n">2</b> handled today, <b>0</b> by you</p></div></figure>
 </div>
-<p class="small">A working sample, not a client. This shows one automation, a WhatsApp booking. Yours can be any task you repeat, in the tools you already use.</p>
+{FLOW_BILL}
+{FLOW_OK}
+<p class="small">Working samples, not clients. These are three examples, not a fixed list. Yours is built around your business, your customers and the tools you already use.</p>
 </div></div></section>
 
 <section class="do" id="services"><div class="wrap">
 <h2>What we do</h2>
+<p class="lead">Every project is customised to what you and your customers need. The examples on this site show what is possible. They are not all we offer.</p>
 <div class="do-grid">
 <div><h3>Websites</h3><p>A site people trust, that says what you offer and makes it easy to reach you.</p>
 <ul><li>Designed for your business, phone first</li><li>Domain, hosting and business email set up</li><li>Google search and Maps basics</li><li>WhatsApp, call and enquiry buttons</li></ul><a class="tlink" href="/websites.html">See website samples</a></div>
-<div><h3>Automation</h3><p>Any task you repeat by hand, done for you in the background. WhatsApp is only one part of it.</p>
+<div><h3>Automation</h3><p>Any task you repeat by hand, done for you in the background, in the tools you already use.</p>
 <ul><li>Replies on WhatsApp and email</li><li>Bookings, reminders and follow-ups</li><li>Invoices, payment reminders and reports</li><li>Data entry, approvals and connecting your tools</li></ul><a class="tlink" href="/automation.html">See what can be automated</a></div>
+<div><h3>AI</h3><p>AI built into your website or your daily work, planned around your business. For example:</p>
+<ul><li>Answering customer questions from your price list</li><li>Reading bills and forms</li><li>Drafting email replies</li><li>Summing up long documents</li></ul><a class="tlink" href="#contact">Talk to us about AI</a></div>
 </div></div></section>
 
 <section class="day" id="examples"><div class="wrap">
 <div class="day-h"><h2>A working day at <span data-n>your business</span></h2>
 <fieldset class="types"><legend class="vh">Type of business</legend>{"".join(f'<label><input type="radio" name="day-t" value="{k}"{" checked" if k == "clinic" else ""}><span>{v}</span></label>' for k, v in TYPES)}</fieldset></div>
 <ol class="log">{day}</ol>
-<p class="small">Sample messages. Yours are written with you, in your words and your language.</p>
+<p class="small">Sample messages. Yours are built around how you work, in your words and your language.</p>
 </div></section>
 
 <section class="looks"><div class="wrap">
@@ -252,8 +284,8 @@ HOME = f"""
 {faq(FAQ_HOME, "Common questions")}
 """
 
-page("index.html", "Business Automation &amp; Websites for Small Businesses | Autevia",
-     "Autevia automates enquiry replies, bookings, invoices and reports, and builds websites for small businesses in India. Fixed quotes, WhatsApp support.",
+page("index.html", "Websites, AI &amp; Automation for Small Businesses | Autevia",
+     "Autevia builds websites, AI and automation for small businesses in India: enquiries, bookings, bills, approvals and reports, customised to you. Fixed quotes.",
      ORG + [AUTO_SVC, WEB_SVC, faq_ld(FAQ_HOME)], HOME, "home")
 
 # ------------------------------------------------------------ automation
@@ -283,18 +315,19 @@ FAQ_AUTO = [
 AUTO = f"""
 <section class="hero sub"><div class="wrap hero-t">
 <h1>We automate the work you repeat every day</h1>
-<p class="lead">Business automation for small businesses in India, from WhatsApp replies to invoices, data entry and approvals, using the tools you already have. Tick what you do by hand and see what it adds up to.</p></div></section>
+<p class="lead">AI and automation for small businesses in India, from replies and invoices to data entry, documents and approvals, using the tools you already have. Tick what you do by hand and see what it adds up to.</p></div></section>
 <section class="jobs"><div class="wrap jobs-grid">
 <ul>{jobs}</ul>
 <aside class="sum" aria-live="polite"><p class="sum-h">By hand, every month</p><p class="sum-n"><b id="sum-h">0</b> hours</p><p id="sum-t">Tick the jobs you do yourself. Change the minutes to match your day.</p><a class="btn" id="sum-a" href="{WA}?text=Hi%20Autevia%2C%20I%20would%20like%20to%20automate%20some%20daily%20work.">Send this list on WhatsApp</a><small>We ticked two to start you off. Counted over 26 working days.</small></aside>
 </div></section>
+<section class="any-s"><div class="wrap"><div class="any"><h3>Your work is not on the list?</h3><p>These are examples, not all we offer. Every automation is customised to your business, your customers and the way you work.</p><a class="btn" href="#contact">Tell us what you need</a></div></div></section>
 <section class="tools"><div class="wrap split"><h2>It works with what you already have</h2><p class="big">WhatsApp, Gmail, Google Sheets, Instagram, Razorpay, Shopify, Zoho, and most other tools a small business in India runs on.</p></div></section>
 <section class="who"><div class="wrap split"><h2>How a project runs</h2>
 <ol class="steps"><li><b>Short call</b>We talk about your business and what eats up your time.</li><li><b>Fixed quote</b>You get the price and a delivery date before any work starts.</li><li><b>Build and test</b>Each workflow is tested against your real tools before it is switched on.</li><li><b>Handover</b>We show you how to make simple changes, and stay on WhatsApp for support.</li></ol></div></section>
 {faq(FAQ_AUTO, "Common questions")}
 """
-page("automation.html", "Business Automation for Small Businesses in India | Autevia",
-     "Business automation for small businesses in India: WhatsApp and email replies, bookings, invoices, data entry, approvals and reports. Fixed quote, no code to maintain.",
+page("automation.html", "AI &amp; Business Automation for Small Businesses | Autevia",
+     "AI and business automation for small businesses in India: replies, bookings, bills, data entry, approvals and reports, customised to you. Fixed quote.",
      ORG + [AUTO_SVC, crumbs("Business automation", "automation.html"), faq_ld(FAQ_AUTO)], AUTO, "p-auto")
 
 # -------------------------------------------------------------- websites
@@ -347,8 +380,8 @@ page("about.html", "About Us | Autevia, by Ekansh Jain",
 
 # --------------------------------------------------------------- privacy
 PRIVACY = """
-<section class="hero sub"><div class="wrap hero-t"><h1>Privacy</h1><p class="lead">This website does not track you. Here is exactly what happens with your information. Last updated 22 December 2026.</p></div></section>
-<section class="why"><div class="wrap split"><h2>On this website</h2><div class="prose"><p>There are no cookies, no advertising and no analytics on autevia.in.</p><p>If you type a business name into the demo, it is saved only in your own browser, so it is still there on the next page. It is not sent to us. Clearing your browser data removes it.</p><p>The contact form does not send anything by itself. It opens WhatsApp with your message filled in, and nothing reaches us until you press send there.</p><p>The site is hosted on GitHub Pages. Like any web host, GitHub may record technical details such as your IP address to run and protect its service.</p></div></div></section>
+<section class="hero sub"><div class="wrap hero-t"><h1>Privacy</h1><p class="lead">This website does not track you. Here is exactly what happens with your information. Last updated 24 December 2026.</p></div></section>
+<section class="why"><div class="wrap split"><h2>On this website</h2><div class="prose"><p>There are no cookies, no advertising and no analytics on autevia.in.</p><p>If you type a business name into the demo, it is saved only in your own browser, so it is still there on the next page. It is not sent to us. Clearing your browser data removes it.</p><p>The contact form does not send anything by itself. It opens WhatsApp or your own email app with your message filled in, and nothing reaches us until you press send there.</p><p>The site is hosted on GitHub Pages. Like any web host, GitHub may record technical details such as your IP address to run and protect its service.</p></div></div></section>
 <section class="why"><div class="wrap split"><h2>When you contact us</h2><div class="prose"><p>If you call, message us on WhatsApp or email us, we receive your number or address and whatever you tell us. We use it to reply to you and to prepare your quote.</p><p>WhatsApp and your email provider handle those messages under their own privacy policies.</p><p>To see, correct or delete what we hold about you, write to <a href="mailto:hello@autevia.in">hello@autevia.in</a>.</p></div></div></section>
 """
 page("privacy.html", "Privacy | Autevia", "How autevia.in handles your information: no cookies, no tracking, and nothing sent to us until you choose to message us.",
