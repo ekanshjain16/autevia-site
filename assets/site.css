@@ -127,11 +127,11 @@ html:not(.js) .show-t{display:none}
 
 /* What we do */
 .do .lead{margin-top:14px;max-width:40em}
-.do-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:clamp(18px,1.8vw,26px)}
+.do-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:clamp(18px,1.8vw,26px)}
 .do-grid>div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(22px,2.6vw,38px);padding-bottom:clamp(14px,1.8vw,26px)}
 .do-grid h3{font-size:clamp(26px,2.3vw,32px);letter-spacing:-.025em}
 .do-grid p{color:var(--mute);margin-top:8px;font-size:19px;max-width:27em}
-.do-grid ul{margin:24px 0 14px}
+.do-grid>div{display:flex;flex-direction:column;align-items:flex-start}.do-grid ul{width:100%;margin:24px 0 14px}.do-grid .tlink{margin-top:auto}.do-grid p+p{margin:14px 0}
 .do-grid li{border-top:1px solid #D7DAE2;padding:13px 0;font-weight:500}
 
 /* The day */
@@ -237,7 +237,7 @@ main>section.contact{background:var(--tint)}
 .phone,.rec{height:400px}
 .any{grid-template-columns:1fr 1.4fr}.any .btn{justify-self:start}
 .demo-bar .namer{grid-template-columns:auto 1fr}.demo-bar .types{grid-column:1/-1;justify-content:flex-start}
-.split{gap:36px 56px}.do-grid{gap:20px}.hero-t{gap:24px 48px}
+.split{gap:36px 56px}.do-grid{gap:20px;grid-template-columns:minmax(0,1fr)}.hero-t{gap:24px 48px}
 .jobs-grid{grid-template-columns:1fr 290px;gap:40px}
 }
 @media (max-width:760px){

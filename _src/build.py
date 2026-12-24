@@ -22,7 +22,7 @@ LOGO = '<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect
 ORG = [
     {"@type": "Organization", "@id": URL + "#organization", "name": "Autevia", "url": URL,
      "logo": URL + "assets/logo.png", "image": URL + "assets/share.png", "email": "hello@autevia.in", "telephone": "+919654785767",
-     "description": "Autevia builds websites and automation using AI for repeated work such as enquiry replies, bookings, invoices, data entry, approvals and reports, for small businesses in India.",
+     "description": "Autevia builds websites, AI and automation for repeated work such as enquiry replies, bookings, invoices, data entry, approvals and reports, for small businesses in India.",
      "areaServed": {"@type": "Country", "name": "India"}, "founder": {"@id": URL + "#founder"},
      "sameAs": ["https://www.instagram.com/autevia_automation"]},
     {"@type": "Person", "@id": URL + "#founder", "name": "Ekansh Jain", "jobTitle": "Founder", "sameAs": [LINKEDIN], "image": URL + "assets/ekansh-small.webp", "url": URL + "about.html", "worksFor": {"@id": URL + "#organization"}},
@@ -35,8 +35,8 @@ def service(id_, name, stype, path, desc):
             "areaServed": {"@type": "Country", "name": "India"}, "provider": {"@id": URL + "#organization"}}
 
 
-AUTO_SVC = service(URL + "#automation-service", "Business automation using AI", "Business automation", "automation.html",
-                   "Automation of repeated work, using AI: replies on WhatsApp and email, bookings, reminders and follow-ups, leads, invoices, data entry, approvals and daily reports.")
+AUTO_SVC = service(URL + "#automation-service", "Business automation", "Business automation", "automation.html",
+                   "Automation of repeated work: replies on WhatsApp and email, bookings, reminders and follow-ups, leads, invoices, data entry, approvals and daily reports.")
 WEB_SVC = service(URL + "#websites", "Websites", "Website design and development", "websites.html",
                   "Mobile-first website design, with domain, hosting and business email set up, and Google search and Maps listing basics.")
 
@@ -112,7 +112,7 @@ def page(path, title, desc, graph, body, cls="", index=True):
 </main>
 <footer class="foot"><div class="wrap">
 <a class="logo" href="/" aria-label="Autevia home">{LOGO}<span>Autevia</span></a>
-<p>Websites and AI automation for small businesses in India.</p>
+<p>Websites, AI and automation for small businesses in India.</p>
 <ul><li><a href="/automation.html">Business automation</a></li><li><a href="/websites.html">Websites</a></li><li><a href="{home}#packages">Packages</a></li><li><a href="/about.html">About Us</a></li><li><a href="{faq_at}#faq">FAQ</a></li></ul>
 <ul><li><a href="{TEL}">Call +91 96547 85767</a></li><li><a href="{WA}">WhatsApp</a></li><li><a href="mailto:hello@autevia.in">hello@autevia.in</a></li><li><a href="https://instagram.com/autevia_automation">Instagram</a></li><li><a href="{LINKEDIN}" rel="me">LinkedIn</a></li></ul>
 <small>&copy; 2026 Autevia. <a href="/privacy.html">Privacy</a></small>
@@ -165,7 +165,8 @@ def contact():
 <label for="q-name">Your name</label><input id="q-name" type="text" autocomplete="name">
 <fieldset><legend>What do you need?</legend>
 <label class="tick"><input type="checkbox" name="svc" value="a website"><span>Website</span></label>
-<label class="tick"><input type="checkbox" name="svc" value="automation using AI"><span>Automation using AI</span></label>
+<label class="tick"><input type="checkbox" name="svc" value="automation"><span>Automation</span></label>
+<label class="tick"><input type="checkbox" name="svc" value="AI"><span>AI</span></label>
 <label class="tick"><input type="checkbox" name="svc" value="some advice first"><span>Not sure yet</span></label></fieldset>
 <div class="send"><button class="btn" type="submit" value="wa">Continue on WhatsApp</button><button class="btn line" type="submit" value="mail">Continue by email</button></div>
 <p class="small">This opens WhatsApp or your email app with your message filled in. Nothing is sent until you press send.</p>
@@ -221,7 +222,7 @@ NOT_LISTED = """<div class="any"><h3>Not one of these? That&rsquo;s fine.</h3><p
 
 HOME = f"""
 <section class="hero"><div class="wrap">
-<div class="hero-t"><h1>Websites and AI automation for small businesses</h1>
+<div class="hero-t"><h1>Websites, AI and automation for small businesses</h1>
 <div><p class="lead">We build your website and automate the work behind it: messages, bookings, bills, data entry, approvals and reports. Everything is customised to your business.</p>
 <p class="cta"><a class="btn" href="#contact">Get a fixed quote</a><a class="btn line" href="{TEL}">Call us</a><a class="tlink" href="#services">What we do</a></p></div></div>
 </div></section>
@@ -245,8 +246,10 @@ HOME = f"""
 <div class="do-grid">
 <div><h3>Websites</h3><p>A site people trust, that says what you offer and makes it easy to reach you.</p>
 <ul><li>Designed for your business, phone first</li><li>Domain, hosting and business email set up</li><li>Google search and Maps basics</li><li>WhatsApp, call and enquiry buttons</li></ul><a class="tlink" href="/websites.html">See website samples</a></div>
-<div><h3>Automation using AI</h3><p>Any task you repeat by hand, done for you in the background, in the tools you already use.</p>
+<div><h3>Automation</h3><p>Any task you repeat by hand, done for you in the background, in the tools you already use.</p>
 <ul><li>Replies on WhatsApp and email</li><li>Bookings, reminders and follow-ups</li><li>Invoices, payment reminders and reports</li><li>Data entry, approvals and connecting your tools</li></ul><a class="tlink" href="/automation.html">See what can be automated</a></div>
+<div><h3>AI</h3><p>AI built into your website or your daily work, where it makes a real difference.</p>
+<p>What it does depends on your business, so we plan it with you after a short call.</p><a class="tlink" href="#contact">Talk to us about AI</a></div>
 </div></div></section>
 
 <section class="day" id="examples"><div class="wrap">
@@ -281,8 +284,8 @@ HOME = f"""
 {faq(FAQ_HOME, "Common questions")}
 """
 
-page("index.html", "Websites &amp; AI Automation for Small Businesses | Autevia",
-     "Autevia builds websites and automation using AI for small businesses in India: enquiries, bookings, bills, approvals and reports, customised to you. Fixed quotes.",
+page("index.html", "Websites, AI &amp; Automation for Small Businesses | Autevia",
+     "Autevia builds websites, AI and automation for small businesses in India: enquiries, bookings, bills, approvals and reports, customised to you. Fixed quotes.",
      ORG + [AUTO_SVC, WEB_SVC, faq_ld(FAQ_HOME)], HOME, "home")
 
 # ------------------------------------------------------------ automation
@@ -312,7 +315,7 @@ FAQ_AUTO = [
 AUTO = f"""
 <section class="hero sub"><div class="wrap hero-t">
 <h1>We automate the work you repeat every day</h1>
-<p class="lead">Automation using AI for small businesses in India, from replies and invoices to data entry, documents and approvals, using the tools you already have. Tick what you do by hand and see what it adds up to.</p></div></section>
+<p class="lead">AI and automation for small businesses in India, from replies and invoices to data entry, documents and approvals, using the tools you already have. Tick what you do by hand and see what it adds up to.</p></div></section>
 <section class="jobs"><div class="wrap jobs-grid">
 <ul>{jobs}</ul>
 <aside class="sum" aria-live="polite"><p class="sum-h">By hand, every month</p><p class="sum-n"><b id="sum-h">0</b> hours</p><p id="sum-t">Tick the jobs you do yourself. Change the minutes to match your day.</p><a class="btn" id="sum-a" href="{WA}?text=Hi%20Autevia%2C%20I%20would%20like%20to%20automate%20some%20daily%20work.">Send this list on WhatsApp</a><small>We ticked two to start you off. Counted over 26 working days.</small></aside>
@@ -323,8 +326,8 @@ AUTO = f"""
 <ol class="steps"><li><b>Short call</b>We talk about your business and what eats up your time.</li><li><b>Fixed quote</b>You get the price and a delivery date before any work starts.</li><li><b>Build and test</b>Each workflow is tested against your real tools before it is switched on.</li><li><b>Handover</b>We show you how to make simple changes, and stay on WhatsApp for support.</li></ol></div></section>
 {faq(FAQ_AUTO, "Common questions")}
 """
-page("automation.html", "Business Automation Using AI for Small Businesses | Autevia",
-     "Business automation using AI for small businesses in India: replies, bookings, bills, data entry, approvals and reports, customised to you. Fixed quote.",
+page("automation.html", "AI &amp; Business Automation for Small Businesses | Autevia",
+     "AI and business automation for small businesses in India: replies, bookings, bills, data entry, approvals and reports, customised to you. Fixed quote.",
      ORG + [AUTO_SVC, crumbs("Business automation", "automation.html"), faq_ld(FAQ_AUTO)], AUTO, "p-auto")
 
 # -------------------------------------------------------------- websites
